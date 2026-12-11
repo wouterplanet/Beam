@@ -76,11 +76,7 @@ internal sealed class OverlaySurface : Control
             {
                 using (context.PushGeometryClip(RegionGeometry(region)))
                 {
-                    AnnotationRenderer.DrawAnnotations(context, editor.Annotations, _session.Effects);
-                    if (editor.DraftAnnotation is { } draft)
-                    {
-                        AnnotationRenderer.Draw(context, draft, _session.Effects);
-                    }
+                    AnnotationRenderer.DrawAnnotations(context, editor.Annotations, _session.Effects, editor.DraftAnnotation);
 
                     if (_session.ActiveWatermark is { } watermark)
                     {

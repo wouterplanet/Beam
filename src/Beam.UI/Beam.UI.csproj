@@ -58,6 +58,7 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="Beam.UI.Tests" />
+    <InternalsVisibleTo Include="Beam.Benchmarks" />
   </ItemGroup>
 
 </Project>

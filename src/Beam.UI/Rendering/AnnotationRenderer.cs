@@ -31,14 +31,27 @@ internal static class AnnotationRenderer
 {
     public static Color ToColor(ArgbColor c) => Color.FromArgb(c.A, c.R, c.G, c.B);
 
-    public static void DrawAnnotations(DrawingContext context, IEnumerable<Annotation> annotations, EffectCache effects)
+    /// <summary>
+    /// Draws blur/pixelate effects first, then redactions and shapes in creation order. Effects are computed from the
+    /// original pixels, so drawing one above an opaque redaction would reintroduce hidden content (EDT-07).
+    /// </summary>
+    public static void DrawAnnotations(DrawingContext context, IEnumerable<Annotation> annotations, EffectCache effects, Annotation? draft = null)
     {
         ArgumentNullException.ThrowIfNull(annotations);
-        foreach (var annotation in annotations)
+        var all = draft is null ? annotations.ToList() : [.. annotations, draft];
+        foreach (var annotation in all.Where(IsSourceEffect))
+        {
+            Draw(context, annotation, effects);
+        }
+
+        foreach (var annotation in all.Where(a => !IsSourceEffect(a)))
         {
             Draw(context, annotation, effects);
         }
     }
+
+    private static bool IsSourceEffect(Annotation annotation) =>
+        annotation is BoxAnnotation { BoxKind: AnnotationKind.Blur or AnnotationKind.Pixelate };
 
     public static void Draw(DrawingContext context, Annotation annotation, EffectCache effects)
     {
