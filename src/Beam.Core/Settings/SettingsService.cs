@@ -193,12 +193,14 @@ public sealed class SettingsService : IDisposable
             _pendingSave = cts = new CancellationTokenSource();
         }
 
+        // Capture the token now: a later Update may dispose this source before the task starts.
+        var token = cts.Token;
         _lastSave = Task.Run(async () =>
         {
             try
             {
-                await Task.Delay(SaveDelay, cts.Token);
-                await SaveNowAsync(cts.Token);
+                await Task.Delay(SaveDelay, token);
+                await SaveNowAsync(token);
             }
             catch (OperationCanceledException)
             {

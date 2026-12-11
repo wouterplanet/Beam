@@ -1,0 +1,33 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Beam.UI.ViewModels"
+        xmlns:res="using:Beam.UI.Resources"
+        x:Class="Beam.UI.Views.AboutWindow"
+        x:DataType="vm:AboutViewModel"
+        Title="{x:Static res:Strings.AboutTitle}"
+        Icon="avares://Beam/Assets/beam.ico"
+        Width="460"
+        SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen">
+  <StackPanel Margin="28,24" Spacing="10">
+    <Image Source="avares://Beam/Assets/beam-logo-480.png" Width="200" HorizontalAlignment="Center"
+           AutomationProperties.Name="{x:Static res:Strings.AboutLogoName}" />
+    <TextBlock Text="{Binding VersionText}" HorizontalAlignment="Center" FontSize="14" />
+    <TextBlock Text="{Binding Tagline}" HorizontalAlignment="Center" FontWeight="SemiBold" />
+    <TextBlock Text="{Binding Copyright}" HorizontalAlignment="Center" Classes="hint" />
+    <Button HorizontalAlignment="Center" Classes="link" Content="{Binding Website}" Command="{Binding OpenWebsiteCommand}"
+            ToolTip.Tip="{x:Static res:Strings.AboutOpenWebsite}" />
+    <Border Height="1" Background="{DynamicResource BeamToolbarBorder}" Margin="0,6" />
+    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+      <TextBlock Text="{Binding UpdateStatus}" VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="260" />
+      <Button Content="{x:Static res:Strings.UpdateCheckNow}" Command="{Binding CheckForUpdatesCommand}" />
+      <Button Content="{x:Static res:Strings.UpdateOpenReleases}" Command="{Binding OpenReleasesCommand}" IsVisible="{Binding HasUpdate}" />
+    </StackPanel>
+    <Expander Header="{x:Static res:Strings.AboutThirdPartyNotices}" HorizontalAlignment="Stretch">
+      <ScrollViewer MaxHeight="220">
+        <SelectableTextBlock Text="{Binding ThirdPartyNotices}" TextWrapping="Wrap" FontSize="12" />
+      </ScrollViewer>
+    </Expander>
+  </StackPanel>
+</Window>

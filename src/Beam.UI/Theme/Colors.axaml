@@ -22,6 +22,7 @@
       <SolidColorBrush x:Key="BeamSuccessForeground" Color="#1E7E45" />
       <SolidColorBrush x:Key="BeamCardBackground" Color="#F4F6FA" />
       <SolidColorBrush x:Key="BeamSwatchRing" Color="#33101B40" />
+      <SolidColorBrush x:Key="BeamAccentForeground" Color="#1F5FD6" />
     </ResourceDictionary>
     <ResourceDictionary x:Key="Dark">
       <SolidColorBrush x:Key="BeamToolbarBackground" Color="#F2202634" />
@@ -34,6 +35,7 @@
       <SolidColorBrush x:Key="BeamSuccessForeground" Color="#7BD88F" />
       <SolidColorBrush x:Key="BeamCardBackground" Color="#262B36" />
       <SolidColorBrush x:Key="BeamSwatchRing" Color="#59FFFFFF" />
+      <SolidColorBrush x:Key="BeamAccentForeground" Color="#80ACFA" />
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
 </ResourceDictionary>

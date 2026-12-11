@@ -102,4 +102,18 @@
     <Setter Property="TextWrapping" Value="Wrap" />
     <Setter Property="FontSize" Value="12" />
   </Style>
+
+  <!-- Hyperlink-style button (About website, history URLs). -->
+  <Style Selector="Button.link">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="2,0" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Foreground" Value="{DynamicResource BeamAccentForeground}" />
+  </Style>
+  <Style Selector="Button.link:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource BeamAccentForeground}" />
+    <Setter Property="TextBlock.TextDecorations" Value="Underline" />
+  </Style>
 </Styles>

@@ -17,6 +17,9 @@ public sealed record UninstallCleanupResult(int DeletedFiles, int DeletedCredent
 /// </summary>
 public sealed class UninstallCleaner
 {
+    /// <summary>Icon file extracted for Windows notifications (unpackaged AppUserModelID).</summary>
+    public const string NotificationIconFile = "beam-notification.png";
+
     private readonly AppPaths _paths;
     private readonly ICredentialStore _credentials;
     private readonly IDesktopShortcutService _shortcut;
@@ -100,6 +103,7 @@ public sealed class UninstallCleaner
             TryRemoveEmptyDirectory(dir);
         }
 
+        DeleteFile(Path.Combine(_paths.DataDirectory, NotificationIconFile));
         TryRemoveEmptyDirectory(_paths.TempDirectory);
         TryRemoveEmptyDirectory(_paths.DataDirectory);
         TryRemoveEmptyDirectory(_paths.RoamingDirectory);

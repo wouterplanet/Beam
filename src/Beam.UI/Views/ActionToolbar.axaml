@@ -1,0 +1,69 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Beam.UI.ViewModels"
+             xmlns:res="using:Beam.UI.Resources"
+             x:Class="Beam.UI.Views.ActionToolbar"
+             x:DataType="vm:ToolbarViewModel">
+  <!-- Horizontal action toolbar below the selection: palette, thickness, Copy/Save/Share/Upload (UX-01, EXP-01). -->
+  <Border Classes="toolbar">
+    <StackPanel Orientation="Horizontal" Spacing="0">
+      <ItemsControl ItemsSource="{Binding Colors}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Orientation="Horizontal" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:ColorItemViewModel">
+            <Button Classes="swatch" Command="{Binding Command}" ToolTip.Tip="{Binding ToolTip}"
+                    AutomationProperties.Name="{Binding ToolTip}">
+              <Panel Width="26" Height="26">
+                <Ellipse Width="26" Height="26" Stroke="{DynamicResource BeamActiveForeground}" StrokeThickness="2"
+                         IsVisible="{Binding IsActive}" />
+                <Ellipse Width="18" Height="18" Fill="{Binding Brush}" Stroke="{DynamicResource BeamSwatchRing}" StrokeThickness="1" />
+              </Panel>
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <Rectangle Classes="separator" Width="1" Margin="4,8" />
+      <ItemsControl ItemsSource="{Binding Thicknesses}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Orientation="Horizontal" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:ThicknessItemViewModel">
+            <Button Classes="tool" Classes.active="{Binding IsActive}" Command="{Binding Command}" Width="34"
+                    ToolTip.Tip="{Binding ToolTip}" AutomationProperties.Name="{Binding ToolTip}">
+              <Border Width="18" Height="{Binding SampleHeight}" CornerRadius="2" Background="{Binding $parent[Button].Foreground}" />
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <Rectangle Classes="separator" Width="1" Margin="4,8" />
+      <Button Classes="action" Command="{Binding CopyCommand}" ToolTip.Tip="{Binding CopyToolTip}"
+              AutomationProperties.Name="{Binding CopyToolTip}">
+        <TextBlock Text="{x:Static res:Strings.Copy}" VerticalAlignment="Center" />
+      </Button>
+      <Button Classes="action" Command="{Binding SaveCommand}" ToolTip.Tip="{Binding SaveToolTip}"
+              AutomationProperties.Name="{Binding SaveToolTip}">
+        <TextBlock Text="{x:Static res:Strings.Save}" VerticalAlignment="Center" />
+      </Button>
+      <Button Classes="action" Command="{Binding ShareCommand}" IsVisible="{Binding IsShareSupported}"
+              ToolTip.Tip="{Binding ShareToolTip}" AutomationProperties.Name="{Binding ShareToolTip}">
+        <TextBlock Text="{x:Static res:Strings.Share}" VerticalAlignment="Center" />
+      </Button>
+      <Button Classes="action" Command="{Binding UploadCommand}" ToolTip.Tip="{Binding UploadToolTip}"
+              AutomationProperties.Name="{Binding UploadToolTip}">
+        <TextBlock Text="{x:Static res:Strings.Upload}" VerticalAlignment="Center" />
+      </Button>
+      <Rectangle Classes="separator" Width="1" Margin="4,8" />
+      <Button Classes="tool" Command="{Binding CloseCommand}" ToolTip.Tip="{Binding CloseToolTip}"
+              AutomationProperties.Name="{Binding CloseToolTip}">
+        <PathIcon Data="{StaticResource Icon.Close}" />
+      </Button>
+    </StackPanel>
+  </Border>
+</UserControl>

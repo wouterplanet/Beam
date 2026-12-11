@@ -1,0 +1,31 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Beam.UI.ViewModels"
+        xmlns:res="using:Beam.UI.Resources"
+        x:Class="Beam.UI.Views.UploadConfirmWindow"
+        x:DataType="vm:UploadConfirmViewModel"
+        Title="{x:Static res:Strings.UploadConfirmTitle}"
+        Width="520"
+        SizeToContent="Height"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+  <StackPanel Margin="24,20" Spacing="12">
+    <TextBlock Text="{x:Static res:Strings.UploadConfirmTitle}" FontSize="18" FontWeight="SemiBold" />
+    <Border CornerRadius="8" ClipToBounds="True" Background="{DynamicResource BeamCardBackground}"
+            BorderBrush="{DynamicResource BeamToolbarBorder}" BorderThickness="1" Padding="8">
+      <Image Source="{Binding Preview}" MaxHeight="280" Stretch="Uniform"
+             AutomationProperties.Name="{x:Static res:Strings.UploadPreviewName}" />
+    </Border>
+    <TextBlock Text="{Binding PolicyText}" TextWrapping="Wrap" />
+    <TextBlock Text="{Binding PrivacyText}" TextWrapping="Wrap" Classes="hint" />
+    <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsUploading}" />
+    <TextBlock Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" TextWrapping="Wrap" Classes="error" />
+    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+      <Button Classes="accent" MinWidth="96" HorizontalContentAlignment="Center" IsDefault="True"
+              Content="{Binding UploadButtonText}" Command="{Binding UploadCommand}" />
+      <Button MinWidth="96" HorizontalContentAlignment="Center" IsCancel="True"
+              Content="{x:Static res:Strings.Cancel}" Command="{Binding CancelCommand}" />
+    </StackPanel>
+  </StackPanel>
+</Window>

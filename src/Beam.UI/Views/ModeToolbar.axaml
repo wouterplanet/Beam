@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Beam.UI.ViewModels"
+             xmlns:conv="using:Beam.UI.Converters"
+             xmlns:res="using:Beam.UI.Resources"
+             x:Class="Beam.UI.Views.ModeToolbar"
+             x:DataType="vm:ToolbarViewModel">
+  <!-- Capture mode and delay selection shown while choosing a region (CAP-01, CAP-04). -->
+  <Border Classes="toolbar">
+    <StackPanel Orientation="Horizontal" Spacing="0">
+      <ItemsControl ItemsSource="{Binding Modes}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Orientation="Horizontal" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:ModeItemViewModel">
+            <Button Classes="tool" Classes.active="{Binding IsActive}" Command="{Binding Command}"
+                    ToolTip.Tip="{Binding ToolTip}" AutomationProperties.Name="{Binding ToolTip}">
+              <PathIcon Data="{Binding IconKey, Converter={x:Static conv:IconConverter.Instance}}" />
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <Rectangle Classes="separator" Width="1" Margin="4,8" />
+      <PathIcon Data="{StaticResource Icon.Timer}" Width="18" Height="18" Margin="6,0,2,0"
+                Foreground="{DynamicResource BeamToolbarForeground}" ToolTip.Tip="{x:Static res:Strings.Delay}" />
+      <ItemsControl ItemsSource="{Binding Delays}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Orientation="Horizontal" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:DelayItemViewModel">
+            <Button Classes="action" Padding="8,0" Command="{Binding Command}" Content="{Binding Label}"
+                    ToolTip.Tip="{Binding ToolTip}" AutomationProperties.Name="{Binding ToolTip}" />
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <Rectangle Classes="separator" Width="1" Margin="4,8" />
+      <Button Classes="tool" Command="{Binding CloseCommand}" ToolTip.Tip="{Binding CloseToolTip}"
+              AutomationProperties.Name="{Binding CloseToolTip}">
+        <PathIcon Data="{StaticResource Icon.Close}" />
+      </Button>
+    </StackPanel>
+  </Border>
+</UserControl>
