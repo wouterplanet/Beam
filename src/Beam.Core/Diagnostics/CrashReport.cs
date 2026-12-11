@@ -58,6 +58,10 @@ public static partial class CrashReportSanitizer
         ArgumentNullException.ThrowIfNull(text);
         var s = UrlPattern().Replace(text, Redacted);
         s = EmailPattern().Replace(s, Redacted);
+
+        // Quoted paths and stack-frame paths may contain spaces (e.g. "C:\Users\Jane Doe\..."); redact them whole.
+        s = QuotedPathPattern().Replace(s, m => m.Groups[1].Value + RedactPath(m.Groups[2].Value) + m.Groups[1].Value);
+        s = StackFramePathPattern().Replace(s, m => RedactPath(m.Value));
         s = WindowsPathPattern().Replace(s, m => RedactPath(m.Value));
         s = UncPathPattern().Replace(s, Redacted);
         s = SecretPattern().Replace(s, Redacted);
@@ -84,6 +88,12 @@ public static partial class CrashReportSanitizer
 
     [GeneratedRegex(@"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", RegexOptions.CultureInvariant)]
     private static partial Regex EmailPattern();
+
+    [GeneratedRegex(@"(['""])((?:[A-Za-z]:\\|\\\\)(?:(?!\1)[^\r\n])*)\1", RegexOptions.CultureInvariant)]
+    private static partial Regex QuotedPathPattern();
+
+    [GeneratedRegex(@"(?<=\sin\s)(?:[A-Za-z]:\\|\\\\)[^\r\n]*?(?=:line\s\d+)", RegexOptions.CultureInvariant)]
+    private static partial Regex StackFramePathPattern();
 
     [GeneratedRegex(@"\b[A-Za-z]:\\[^\s:*?""<>|]*(?:\\[^\s:*?""<>|]*)*", RegexOptions.CultureInvariant)]
     private static partial Regex WindowsPathPattern();

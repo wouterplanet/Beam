@@ -53,17 +53,18 @@ public sealed class SingleInstanceCoordinator : IDisposable
     /// <summary>Send arguments to the primary instance. Returns false when it cannot be reached.</summary>
     public async Task<bool> SendToPrimaryAsync(IReadOnlyList<string> args, TimeSpan timeout)
     {
+        // Reject before connecting: an empty connection would be delivered to the primary as an empty command.
+        var payload = Encoding.UTF8.GetBytes(string.Join('\n', args.Select(a => a.Replace('\n', ' '))));
+        if (payload.Length > MaxMessageBytes)
+        {
+            return false;
+        }
+
         try
         {
             await using var client = new NamedPipeClientStream(".", _pipeName, PipeDirection.Out, PipeOptions.CurrentUserOnly | PipeOptions.Asynchronous);
             using var cts = new CancellationTokenSource(timeout);
             await client.ConnectAsync(cts.Token);
-            var payload = Encoding.UTF8.GetBytes(string.Join('\n', args.Select(a => a.Replace('\n', ' '))));
-            if (payload.Length > MaxMessageBytes)
-            {
-                return false;
-            }
-
             await client.WriteAsync(payload, cts.Token);
             await client.FlushAsync(cts.Token);
             return true;

@@ -188,16 +188,35 @@ public sealed class GatewayCloudProvider : ICloudProvider
         using var response = await SendAsync(request, cancellationToken);
         await EnsureSuccessAsync(response);
         await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
-        using var json = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken);
-        var root = json.RootElement;
-        if (!root.TryGetProperty("id", out var idElement) || !root.TryGetProperty("url", out var urlElement)
-            || idElement.GetString() is not { Length: > 0 } id || urlElement.GetString() is not { } url || !SettingsValidator.IsHttpsUrl(url))
+        string id, url;
+        DateTimeOffset? expires;
+        try
+        {
+            using var json = await JsonDocument.ParseAsync(stream, cancellationToken: cancellationToken);
+            var root = json.RootElement;
+            if (root.ValueKind != JsonValueKind.Object
+                || !root.TryGetProperty("id", out var idElement) || idElement.ValueKind != JsonValueKind.String
+                || !root.TryGetProperty("url", out var urlElement) || urlElement.ValueKind != JsonValueKind.String)
+            {
+                throw new CloudException(CloudErrorKind.InvalidResponse, "The gateway returned an unexpected response.");
+            }
+
+            id = idElement.GetString()!;
+            url = urlElement.GetString()!;
+            expires = root.TryGetProperty("expiresAt", out var e) && e.ValueKind == JsonValueKind.String
+                && DateTimeOffset.TryParse(e.GetString(), CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var parsed) ? parsed : null;
+        }
+        catch (JsonException ex)
+        {
+            // Non-JSON bodies (e.g. a captive-portal or proxy HTML page) are a gateway contract violation, not a crash.
+            throw new CloudException(CloudErrorKind.InvalidResponse, "The gateway returned an unexpected response.", ex);
+        }
+
+        if (id.Length == 0 || !SettingsValidator.IsHttpsUrl(url))
         {
             throw new CloudException(CloudErrorKind.InvalidResponse, "The gateway returned an unexpected response.");
         }
 
-        DateTimeOffset? expires = root.TryGetProperty("expiresAt", out var e) && e.ValueKind == JsonValueKind.String
-            && DateTimeOffset.TryParse(e.GetString(), CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var parsed) ? parsed : null;
         return new CloudUploadResult(url, id, expires);
     }
 

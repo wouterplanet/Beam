@@ -139,7 +139,7 @@ public sealed class JsonHistoryStore : IHistoryStore, IDisposable
 
         // The index is user-writable; never follow names that escape the history folder.
         var name = Path.GetFileName(entry.FileName);
-        if (name.Length == 0 || name != entry.FileName)
+        if (string.IsNullOrEmpty(name) || name != entry.FileName)
         {
             throw new InvalidDataException("History entry has an invalid file name.");
         }
@@ -230,6 +230,11 @@ public sealed class JsonHistoryStore : IHistoryStore, IDisposable
         loaded ??= Rebuild();
         var valid = loaded.Where(e =>
         {
+            if (e is null)
+            {
+                return false;
+            }
+
             try
             {
                 return File.Exists(GetImagePath(e));
