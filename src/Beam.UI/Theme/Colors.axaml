@@ -1,0 +1,39 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Brand colors from DESIGN.md (approximate): electric cyan #00DDEB, cosmic blue #3478F6, deep navy #101B40. -->
+  <Color x:Key="BeamCosmicBlue">#3478F6</Color>
+  <Color x:Key="BeamElectricCyan">#00DDEB</Color>
+  <Color x:Key="BeamDeepNavy">#101B40</Color>
+  <Color x:Key="SystemAccentColor">#3478F6</Color>
+  <Color x:Key="SystemAccentColorDark1">#2A63CF</Color>
+  <Color x:Key="SystemAccentColorDark2">#1F4FA8</Color>
+  <Color x:Key="SystemAccentColorLight1">#5A92F8</Color>
+  <Color x:Key="SystemAccentColorLight2">#80ACFA</Color>
+
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="BeamToolbarBackground" Color="#FAFFFFFF" />
+      <SolidColorBrush x:Key="BeamToolbarBorder" Color="#1F101B40" />
+      <SolidColorBrush x:Key="BeamToolbarForeground" Color="#101B40" />
+      <SolidColorBrush x:Key="BeamActiveBackground" Color="#DDE9FE" />
+      <SolidColorBrush x:Key="BeamActiveForeground" Color="#1F5FD6" />
+      <SolidColorBrush x:Key="BeamHoverBackground" Color="#12101B40" />
+      <SolidColorBrush x:Key="BeamErrorForeground" Color="#C62828" />
+      <SolidColorBrush x:Key="BeamSuccessForeground" Color="#1E7E45" />
+      <SolidColorBrush x:Key="BeamCardBackground" Color="#F4F6FA" />
+      <SolidColorBrush x:Key="BeamSwatchRing" Color="#33101B40" />
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="BeamToolbarBackground" Color="#F2202634" />
+      <SolidColorBrush x:Key="BeamToolbarBorder" Color="#33FFFFFF" />
+      <SolidColorBrush x:Key="BeamToolbarForeground" Color="#F2F5FA" />
+      <SolidColorBrush x:Key="BeamActiveBackground" Color="#2D4C86" />
+      <SolidColorBrush x:Key="BeamActiveForeground" Color="#CFE0FF" />
+      <SolidColorBrush x:Key="BeamHoverBackground" Color="#1FFFFFFF" />
+      <SolidColorBrush x:Key="BeamErrorForeground" Color="#FF8A80" />
+      <SolidColorBrush x:Key="BeamSuccessForeground" Color="#7BD88F" />
+      <SolidColorBrush x:Key="BeamCardBackground" Color="#262B36" />
+      <SolidColorBrush x:Key="BeamSwatchRing" Color="#59FFFFFF" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

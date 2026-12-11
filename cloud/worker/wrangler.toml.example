@@ -1,0 +1,37 @@
+# Beam optional upload gateway - Wrangler configuration TEMPLATE.
+#
+# Copy to wrangler.toml (git-ignored) and replace every REPLACE_WITH_* placeholder.
+# Nothing in this repository deploys this Worker; deployment is a manual owner action
+# (see README.md). Never put secrets in this file: the API key is a Worker secret set with
+#   npx wrangler secret put BEAM_API_KEY
+
+name = "REPLACE_WITH_WORKER_NAME"            # e.g. "beam-gateway"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Private R2 bucket dedicated to gateway uploads. Do NOT enable public access, an r2.dev URL
+# or a custom domain on this bucket; reads go through the Worker so expiry is enforced.
+[[r2_buckets]]
+binding = "BEAM_BUCKET"
+bucket_name = "REPLACE_WITH_PRIVATE_BUCKET_NAME"
+
+# Workers Rate Limiting API binding (Wrangler 4.36.0 or later).
+# namespace_id: a positive integer, as a string, unique within your Cloudflare account.
+# period must be 10 or 60 seconds. Limits are approximate and counted per Cloudflare location.
+[[ratelimits]]
+name = "UPLOAD_RATE_LIMITER"
+namespace_id = "REPLACE_WITH_UNIQUE_INTEGER"   # e.g. "1001"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60
+
+[vars]
+LINK_TTL_DAYS = "30"
+MAX_UPLOAD_BYTES = "26214400"
+# Keep "false" for any deployed Worker. Only .dev.vars may set "true" for `wrangler dev`.
+ALLOW_HTTP_FOR_LOCAL_DEV = "false"
+
+# Daily purge of expired objects (UTC). Reads enforce expiry exactly; this only reclaims storage.
+[triggers]
+crons = ["17 3 * * *"]
