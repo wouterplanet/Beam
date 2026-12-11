@@ -1,0 +1,3 @@
+interface:
+  display_name: "Performance Review"
+  short_description: "Beam performance review workflow"

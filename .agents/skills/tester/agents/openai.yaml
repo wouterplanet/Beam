@@ -1,0 +1,3 @@
+interface:
+  display_name: "End-User Tester"
+  short_description: "Exercise Beam as a real user and report defects"

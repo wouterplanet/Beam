@@ -1,0 +1,2 @@
+# Beam repository instructions
+Read and follow root AGENTS.md as the canonical project policy. Read STATUS.md, TASKS.md and HANDOFF.md before implementation. Consult docs/harness/README.md and the relevant .agents/skills/*/SKILL.md explicitly if skills are not automatically discovered. Use native planning and handoff when available; persist project state regardless. Read BUILD-ALL.md; all six milestones are authorized. Continue without intermediate approval.

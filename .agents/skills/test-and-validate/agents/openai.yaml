@@ -1,0 +1,3 @@
+interface:
+  display_name: "Test And Validate"
+  short_description: "Beam test and validate workflow"
