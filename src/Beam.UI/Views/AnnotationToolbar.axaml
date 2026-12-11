@@ -1,0 +1,40 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Beam.UI.ViewModels"
+             xmlns:conv="using:Beam.UI.Converters"
+             x:Class="Beam.UI.Views.AnnotationToolbar"
+             x:DataType="vm:ToolbarViewModel">
+  <!-- Vertical annotation toolbar, right of the selection (UX-01, EDT-01). Fixed tool order. -->
+  <Border Classes="toolbar">
+    <StackPanel Spacing="0">
+      <ItemsControl ItemsSource="{Binding Tools}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:ToolItemViewModel">
+            <Button Classes="tool" Classes.active="{Binding IsActive}" Command="{Binding Command}"
+                    ToolTip.Tip="{Binding ToolTip}" AutomationProperties.Name="{Binding ToolTip}">
+              <PathIcon Data="{Binding IconKey, Converter={x:Static conv:IconConverter.Instance}}" />
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <Rectangle Classes="separator" Height="1" Margin="6,4" />
+      <Button Classes="tool" Classes.active="{Binding IsWatermarkOn}" Command="{Binding ToggleWatermarkCommand}"
+              ToolTip.Tip="{Binding WatermarkToolTip}" AutomationProperties.Name="{Binding WatermarkToolTip}">
+        <PathIcon Data="{StaticResource Icon.Watermark}" />
+      </Button>
+      <Button Classes="tool" Command="{Binding UndoCommand}" IsEnabled="{Binding CanUndo}"
+              ToolTip.Tip="{Binding UndoToolTip}" AutomationProperties.Name="{Binding UndoToolTip}">
+        <PathIcon Data="{StaticResource Icon.Undo}" />
+      </Button>
+      <Button Classes="tool" Command="{Binding RedoCommand}" IsEnabled="{Binding CanRedo}"
+              ToolTip.Tip="{Binding RedoToolTip}" AutomationProperties.Name="{Binding RedoToolTip}">
+        <PathIcon Data="{StaticResource Icon.Redo}" />
+      </Button>
+      <Rectangle Classes="separator" Height="1" Margin="6,4" />
+      <Button Classes="tool" Command="{Binding OpenHistoryCommand}"
+              ToolTip.Tip="{Binding HistoryToolTip}" AutomationProperties.Name="{Binding HistoryToolTip}">
+        <PathIcon Data="{StaticResource Icon.History}" />
+      </Button>
+    </StackPanel>
+  </Border>
+</UserControl>

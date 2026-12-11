@@ -1,0 +1,150 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Beam.UI.ViewModels"
+             xmlns:res="using:Beam.UI.Resources"
+             xmlns:views="using:Beam.UI.Views"
+             x:Class="Beam.UI.Views.SettingsCloudView"
+             x:DataType="vm:SettingsCloudViewModel">
+  <StackPanel Spacing="6">
+    <Border Background="{DynamicResource BeamCardBackground}" CornerRadius="6" Padding="12,10" Margin="0,4,0,4">
+      <TextBlock Text="{x:Static res:SettingsStrings.CloudPrivacyNote}" TextWrapping="Wrap" />
+    </Border>
+
+    <TextBlock Text="{x:Static res:SettingsStrings.CloudProviderLabel}" />
+    <ComboBox ItemsSource="{Binding Providers}"
+              SelectedItem="{Binding SelectedProvider}"
+              MinWidth="260"
+              AutomationProperties.Name="{x:Static res:SettingsStrings.CloudProviderLabel}" />
+    <TextBlock Classes="hint" Text="{x:Static res:SettingsStrings.CloudProviderHint}" TextWrapping="Wrap" />
+
+    <!-- Cloudflare R2 direct -->
+    <StackPanel Spacing="6" IsVisible="{Binding IsR2}">
+      <TextBlock Classes="sectionHeader" Text="{x:Static res:SettingsStrings.CloudR2Header}" />
+      <TextBlock Text="{x:Static res:SettingsStrings.CloudR2AccountId}" />
+      <TextBox Text="{Binding R2AccountId}"
+               FontFamily="Consolas, Cascadia Mono, monospace"
+               Watermark="{x:Static res:SettingsStrings.CloudR2AccountIdPlaceholder}"
+               AutomationProperties.Name="{x:Static res:SettingsStrings.CloudR2AccountId}" />
+      <TextBlock Classes="error" Text="{Binding AccountIdError}" IsVisible="{Binding HasAccountIdError}" />
+
+      <TextBlock Text="{x:Static res:SettingsStrings.CloudR2Bucket}" />
+      <TextBox Text="{Binding R2Bucket}"
+               AutomationProperties.Name="{x:Static res:SettingsStrings.CloudR2Bucket}" />
+      <TextBlock Classes="error" Text="{Binding BucketError}" IsVisible="{Binding HasBucketError}" />
+
+      <TextBlock Text="{x:Static res:SettingsStrings.CloudR2AccessKeyId}" />
+      <TextBox Text="{Binding R2AccessKeyId}"
+               FontFamily="Consolas, Cascadia Mono, monospace"
+               AutomationProperties.Name="{x:Static res:SettingsStrings.CloudR2AccessKeyId}" />
+
+      <TextBlock Text="{x:Static res:SettingsStrings.CloudR2SecretAccessKey}" />
+      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+        <views:SettingsSecretTextBox Grid.Column="0"
+                 Text="{Binding R2SecretInput}"
+                 Watermark="{Binding R2SecretStateText}"
+                 AutomationProperties.Name="{x:Static res:SettingsStrings.CloudR2SecretAccessKey}" />
+        <Button Grid.Column="1"
+                Content="{x:Static res:SettingsStrings.SecretSave}"
+                Command="{Binding SaveR2SecretCommand}"
+                ToolTip.Tip="{x:Static res:SettingsStrings.SecretSaveToolTip}" />
+        <Button Grid.Column="2"
+                Content="{x:Static res:SettingsStrings.SecretRemove}"
+                Command="{Binding RemoveR2SecretCommand}"
+                ToolTip.Tip="{x:Static res:SettingsStrings.SecretRemoveToolTip}" />
+      </Grid>
+      <TextBlock Classes="hint" Text="{Binding R2SecretStateText}" />
+
+      <TextBlock Text="{x:Static res:SettingsStrings.CloudR2PublicBaseUrl}" Margin="0,6,0,0" />
+      <TextBox Text="{Binding R2PublicBaseUrl}"
+               Watermark="https://"
+               AutomationProperties.Name="{x:Static res:SettingsStrings.CloudR2PublicBaseUrl}" />
+      <TextBlock Classes="error" Text="{Binding PublicBaseUrlError}" IsVisible="{Binding HasPublicBaseUrlError}" />
+      <TextBlock Classes="hint" Text="{x:Static res:SettingsStrings.CloudR2PublicBaseUrlHint}" TextWrapping="Wrap" />
+
+      <StackPanel Spacing="6" IsVisible="{Binding UsesPresignedLinks}">
+        <TextBlock Text="{x:Static res:SettingsStrings.CloudExpiryLabel}" />
+        <NumericUpDown Value="{Binding ExpiryDays}"
+                       Minimum="1"
+                       Maximum="{Binding MaxExpiryDays}"
+                       Increment="1"
+                       FormatString="0"
+                       ClipValueToMinMax="True"
+                       Width="140"
+                       HorizontalAlignment="Left"
+                       AutomationProperties.Name="{x:Static res:SettingsStrings.CloudExpiryLabel}" />
+        <TextBlock Classes="hint" Text="{x:Static res:SettingsStrings.CloudExpiryHint}" TextWrapping="Wrap" />
+      </StackPanel>
+    </StackPanel>
+
+    <!-- Self-hosted gateway -->
+    <StackPanel Spacing="6" IsVisible="{Binding IsGateway}">
+      <TextBlock Classes="sectionHeader" Text="{x:Static res:SettingsStrings.CloudGatewayHeader}" />
+      <TextBlock Text="{x:Static res:SettingsStrings.CloudGatewayUrl}" />
+      <TextBox Text="{Binding GatewayUrl}"
+               Watermark="https://"
+               AutomationProperties.Name="{x:Static res:SettingsStrings.CloudGatewayUrl}" />
+      <TextBlock Classes="error" Text="{Binding GatewayUrlError}" IsVisible="{Binding HasGatewayUrlError}" />
+
+      <TextBlock Text="{x:Static res:SettingsStrings.CloudGatewayApiKey}" />
+      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+        <views:SettingsSecretTextBox Grid.Column="0"
+                 Text="{Binding GatewayKeyInput}"
+                 Watermark="{Binding GatewayKeyStateText}"
+                 AutomationProperties.Name="{x:Static res:SettingsStrings.CloudGatewayApiKey}" />
+        <Button Grid.Column="1"
+                Content="{x:Static res:SettingsStrings.SecretSave}"
+                Command="{Binding SaveGatewayKeyCommand}"
+                ToolTip.Tip="{x:Static res:SettingsStrings.SecretSaveToolTip}" />
+        <Button Grid.Column="2"
+                Content="{x:Static res:SettingsStrings.SecretRemove}"
+                Command="{Binding RemoveGatewayKeyCommand}"
+                ToolTip.Tip="{x:Static res:SettingsStrings.SecretRemoveToolTip}" />
+      </Grid>
+      <TextBlock Classes="hint" Text="{Binding GatewayKeyStateText}" />
+      <TextBlock Classes="hint" Text="{x:Static res:SettingsStrings.CloudGatewayHint}" TextWrapping="Wrap" />
+    </StackPanel>
+
+    <StackPanel Spacing="6" IsVisible="{Binding IsEnabled}">
+      <TextBlock Classes="hint" Text="{x:Static res:SettingsStrings.CredentialStoreNote}" TextWrapping="Wrap" />
+      <TextBlock Classes="error" Text="{Binding SecretError}" IsVisible="{Binding HasSecretError}" />
+
+      <TextBlock Text="{x:Static res:SettingsStrings.CloudUploadsPerMinuteLabel}" Margin="0,6,0,0" />
+      <NumericUpDown Value="{Binding UploadsPerMinute}"
+                     Minimum="1"
+                     Maximum="60"
+                     Increment="1"
+                     FormatString="0"
+                     ClipValueToMinMax="True"
+                     Width="140"
+                     HorizontalAlignment="Left"
+                     AutomationProperties.Name="{x:Static res:SettingsStrings.CloudUploadsPerMinuteLabel}" />
+      <TextBlock Classes="hint" Text="{x:Static res:SettingsStrings.CloudUploadsPerMinuteHint}" TextWrapping="Wrap" />
+    </StackPanel>
+
+    <TextBlock Classes="sectionHeader" Text="{x:Static res:SettingsStrings.CloudStatusHeader}" />
+    <TextBlock Text="{Binding StatusText}" TextWrapping="Wrap" />
+    <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,4,0,0" IsVisible="{Binding IsEnabled}">
+      <Button Content="{x:Static res:SettingsStrings.CloudTestConnection}"
+              Command="{Binding TestConnectionCommand}"
+              ToolTip.Tip="{x:Static res:SettingsStrings.CloudTestConnectionToolTip}" />
+      <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" IsVisible="{Binding IsTesting}">
+        <ProgressBar IsIndeterminate="True"
+                     Width="120"
+                     MinWidth="0"
+                     VerticalAlignment="Center"
+                     AutomationProperties.Name="{x:Static res:SettingsStrings.CloudTesting}" />
+        <TextBlock Classes="hint" Text="{x:Static res:SettingsStrings.CloudTesting}" VerticalAlignment="Center" />
+      </StackPanel>
+    </StackPanel>
+    <Panel IsVisible="{Binding HasTestResult}">
+      <TextBlock Text="{Binding TestResult}"
+                 TextWrapping="Wrap"
+                 Foreground="{DynamicResource BeamSuccessForeground}"
+                 IsVisible="{Binding TestSucceeded}" />
+      <TextBlock Text="{Binding TestResult}"
+                 TextWrapping="Wrap"
+                 Classes="error"
+                 IsVisible="{Binding !TestSucceeded}" />
+    </Panel>
+  </StackPanel>
+</UserControl>

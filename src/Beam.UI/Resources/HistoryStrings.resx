@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="BadgeExpired" xml:space="preserve"><value>Link expired</value></data>
+  <data name="BadgeSaved" xml:space="preserve"><value>Saved</value></data>
+  <data name="BadgeUploaded" xml:space="preserve"><value>Uploaded</value></data>
+  <data name="CopyImage" xml:space="preserve"><value>Copy image</value></data>
+  <data name="CopyImageToolTip" xml:space="preserve"><value>Copy the image to the clipboard (Ctrl+C)</value></data>
+  <data name="CopyLink" xml:space="preserve"><value>Copy link</value></data>
+  <data name="CopyLinkToolTip" xml:space="preserve"><value>Copy the share link to the clipboard</value></data>
+  <data name="CountFormat" xml:space="preserve"><value>{0} screenshot(s)</value></data>
+  <data name="Delete" xml:space="preserve"><value>Delete from history</value></data>
+  <data name="DeleteConfirm" xml:space="preserve"><value>Delete</value></data>
+  <data name="DeleteMessage" xml:space="preserve"><value>Remove the screenshot from {0} from the history? Copies you saved elsewhere are kept.</value></data>
+  <data name="DeleteMessageUploaded" xml:space="preserve"><value>Remove the screenshot from {0} from the history? The uploaded copy stays online until you delete it or its link expires; delete the uploaded copy first if you no longer want to share it.</value></data>
+  <data name="DeleteRemote" xml:space="preserve"><value>Delete uploaded copy</value></data>
+  <data name="DeleteRemoteConfirm" xml:space="preserve"><value>Delete online</value></data>
+  <data name="DeleteRemoteMessage" xml:space="preserve"><value>Delete the uploaded copy of the screenshot from {0}? The share link stops working. The screenshot stays in your history.</value></data>
+  <data name="DeleteRemoteTitle" xml:space="preserve"><value>Delete uploaded copy?</value></data>
+  <data name="DeleteRemoteToolTip" xml:space="preserve"><value>Delete the uploaded copy so the link stops working</value></data>
+  <data name="DeleteTitle" xml:space="preserve"><value>Delete from history?</value></data>
+  <data name="DeleteToolTip" xml:space="preserve"><value>Delete from history (Del)</value></data>
+  <data name="DetailsFormat" xml:space="preserve"><value>{0} × {1} · {2}</value></data>
+  <data name="EditAgain" xml:space="preserve"><value>Edit again</value></data>
+  <data name="EditAgainToolTip" xml:space="preserve"><value>Open the screenshot in the editor (Enter)</value></data>
+  <data name="EmptyMessage" xml:space="preserve"><value>Screenshots you copy, save or upload appear here so you can copy, edit or share them again.</value></data>
+  <data name="EmptyTitle" xml:space="preserve"><value>No screenshots yet</value></data>
+  <data name="ErrorFileMissing" xml:space="preserve"><value>The image file is missing. It may have been moved or deleted.</value></data>
+  <data name="Heading" xml:space="preserve"><value>Recent screenshots</value></data>
+  <data name="ItemName" xml:space="preserve"><value>Screenshot from {0}, {1}</value></data>
+  <data name="KeyboardHint" xml:space="preserve"><value>Enter edits, Ctrl+C copies, Del deletes the selected screenshot. Right-click for more actions.</value></data>
+  <data name="LinkExpired" xml:space="preserve"><value>Link expired {0}</value></data>
+  <data name="LinkExpires" xml:space="preserve"><value>Link expires {0}</value></data>
+  <data name="LinkUploaded" xml:space="preserve"><value>Uploaded {0}</value></data>
+  <data name="ListName" xml:space="preserve"><value>Screenshot history</value></data>
+  <data name="LoadFailed" xml:space="preserve"><value>The history could not be read.</value></data>
+  <data name="Loading" xml:space="preserve"><value>Loading history…</value></data>
+  <data name="OpenLocation" xml:space="preserve"><value>Open file location</value></data>
+  <data name="OpenLocationToolTip" xml:space="preserve"><value>Show the file in File Explorer</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="RefreshToolTip" xml:space="preserve"><value>Reload the history</value></data>
+  <data name="Retry" xml:space="preserve"><value>Try again</value></data>
+  <data name="SizeKilobytes" xml:space="preserve"><value>{0:0} KB</value></data>
+  <data name="SizeMegabytes" xml:space="preserve"><value>{0:0.0} MB</value></data>
+  <data name="StatusDeleted" xml:space="preserve"><value>Screenshot deleted from history.</value></data>
+  <data name="StatusFileMissing" xml:space="preserve"><value>This screenshot's file no longer exists. Refresh removes it from the list.</value></data>
+  <data name="StatusImageCopied" xml:space="preserve"><value>Image copied to the clipboard.</value></data>
+  <data name="StatusRemoteDeleted" xml:space="preserve"><value>Uploaded copy deleted. The link no longer works.</value></data>
+  <data name="ThumbnailName" xml:space="preserve"><value>Screenshot preview</value></data>
+  <data name="Upload" xml:space="preserve"><value>Upload</value></data>
+  <data name="UploadToolTip" xml:space="preserve"><value>Upload and copy a share link (asks first)</value></data>
+  <data name="WindowTitle" xml:space="preserve"><value>Beam History</value></data>
+  <data name="Working" xml:space="preserve"><value>Working…</value></data>
+</root>

@@ -1,0 +1,11 @@
+# Local Wrangler configuration and secrets must never be committed.
+wrangler.toml
+wrangler.json
+wrangler.jsonc
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+node_modules/
+.wrangler/

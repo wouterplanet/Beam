@@ -1,0 +1,14 @@
+{
+  "name": "beam-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Optional Cloudflare Worker gateway for Beam cloud sharing: authenticated rate-limited PNG uploads, exact-expiry reads and manual deletion.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

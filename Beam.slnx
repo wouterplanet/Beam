@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Beam.Core/Beam.Core.csproj" />
+    <Project Path="src/Beam.Infrastructure/Beam.Infrastructure.csproj" />
+    <Project Path="src/Beam.UI/Beam.UI.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Beam.Core.Tests/Beam.Core.Tests.csproj" />
+    <Project Path="tests/Beam.Integration.Tests/Beam.Integration.Tests.csproj" />
+    <Project Path="tests/Beam.UI.Tests/Beam.UI.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Beam.Benchmarks/Beam.Benchmarks.csproj" />
+    <Project Path="tools/Beam.CaptureSpike/Beam.CaptureSpike.csproj" />
+  </Folder>
+</Solution>

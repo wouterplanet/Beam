@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.12.0.schema.json
+# Template: tools/New-WingetManifest.ps1 replaces the __TOKENS__. Do not submit this file directly.
+
+PackageIdentifier: WouterPlanet.Beam
+PackageVersion: __VERSION__
+MinimumOSVersion: 10.0.19041.0
+InstallerType: inno
+Scope: user
+InstallModes:
+  - interactive
+  - silent
+  - silentWithProgress
+UpgradeBehavior: install
+ProductCode: '{1C38431B-5648-4A71-A9F4-DA9C58A0F166}_is1'
+ReleaseDate: __RELEASE_DATE__
+AppsAndFeaturesEntries:
+  - DisplayName: Beam
+    Publisher: Wouter Planet
+    DisplayVersion: __VERSION__
+    ProductCode: '{1C38431B-5648-4A71-A9F4-DA9C58A0F166}_is1'
+InstallationMetadata:
+  DefaultInstallLocation: '%LOCALAPPDATA%\Programs\Beam'
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/wouterplanet/Beam/releases/download/v__VERSION__/Beam-__VERSION__-x64-setup.exe
+    InstallerSha256: __X64_SHA256__
+  - Architecture: arm64
+    InstallerUrl: https://github.com/wouterplanet/Beam/releases/download/v__VERSION__/Beam-__VERSION__-arm64-setup.exe
+    InstallerSha256: __ARM64_SHA256__
+ManifestType: installer
+ManifestVersion: 1.12.0

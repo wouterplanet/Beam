@@ -1,0 +1,127 @@
+# Release Drafter v7 configuration (https://github.com/release-drafter/release-drafter).
+# The drafter keeps a single draft release up to date on every push to main; the
+# release workflow attaches binaries to that draft. A maintainer publishes it manually.
+name-template: 'Beam v$RESOLVED_VERSION'
+tag-template: 'v$RESOLVED_VERSION'
+
+categories:
+  - title: 'Security'
+    exclusive: true
+    when:
+      labels: ['security']
+  - title: 'Features'
+    semver-increment: minor
+    exclusive: true
+    when:
+      labels: ['feature', 'enhancement']
+  - title: 'Bug Fixes'
+    exclusive: true
+    when:
+      labels: ['bug', 'fix', 'bugfix']
+  - title: 'Performance'
+    exclusive: true
+    when:
+      labels: ['performance', 'perf']
+  - title: 'Documentation'
+    exclusive: true
+    when:
+      labels: ['documentation', 'docs']
+  - title: 'Maintenance'
+    exclusive: true
+    collapse-after: 10
+    when:
+      labels: ['maintenance', 'chore', 'ci', 'build', 'dependencies', 'test']
+  - type: pre-exclude
+    when:
+      labels: ['skip-changelog']
+  - type: version-resolver
+    semver-increment: major
+    when:
+      labels: ['major', 'breaking']
+  - type: version-resolver
+    semver-increment: minor
+    when:
+      labels: ['minor']
+  - type: version-resolver
+    semver-increment: patch
+    when:
+      labels: ['patch']
+  - type: version-resolver
+    semver-increment: patch
+
+change-template: '- $TITLE (#$NUMBER) @$AUTHOR'
+# Escape characters that would otherwise turn titles into mentions, links or code.
+change-title-escapes: '\<*_&#@`'
+no-changes-template: '- No user-facing changes.'
+
+template: |
+  ## What's changed
+
+  $CHANGES
+
+  ## Downloads
+
+  Beam requires Windows 10 version 2004 (build 19041) or later; Windows 11 is the supported target.
+  Pick the file that matches your PC (Settings > System > About > System type):
+
+  | Package | x64 (Intel/AMD) | ARM64 (Snapdragon) |
+  | --- | --- | --- |
+  | Installer (per-user, no admin) | `Beam-$RESOLVED_VERSION-x64-setup.exe` | `Beam-$RESOLVED_VERSION-arm64-setup.exe` |
+  | Portable ZIP (settings stored beside `Beam.exe`) | `Beam-$RESOLVED_VERSION-win-x64-portable.zip` | `Beam-$RESOLVED_VERSION-win-arm64-portable.zip` |
+
+  ## Checksums
+
+  `SHA256SUMS.txt` lists the SHA-256 hash of every download. Verify a file in PowerShell with
+  `Get-FileHash <file> -Algorithm SHA256` and compare the result with the matching line.
+  Binaries are Authenticode-signed only when the release notes say so.
+
+  **Contributors:** $CONTRIBUTORS
+
+# Autolabeler rules used by the pull_request job in .github/workflows/release-drafter.yml.
+autolabeler:
+  - labels: ['security']
+    branch:
+      - '/^security\/.+/'
+    title:
+      - '/^security(\(.+\))?!?:/i'
+  - labels: ['feature']
+    branch:
+      - '/^(feature|feat)\/.+/'
+    title:
+      - '/^feat(\(.+\))?!?:/i'
+  - labels: ['bug']
+    branch:
+      - '/^(fix|bugfix|hotfix)\/.+/'
+    title:
+      - '/^fix(\(.+\))?!?:/i'
+  - labels: ['performance']
+    branch:
+      - '/^perf\/.+/'
+    title:
+      - '/^perf(\(.+\))?!?:/i'
+  - labels: ['documentation']
+    branch:
+      - '/^docs?\/.+/'
+    title:
+      - '/^docs(\(.+\))?!?:/i'
+    files:
+      - '*.md'
+      - 'docs/**'
+  - labels: ['maintenance']
+    branch:
+      - '/^(chore|ci|build|deps|refactor|test)\/.+/'
+    title:
+      - '/^(chore|ci|build|refactor|test)(\(.+\))?!?:/i'
+    files:
+      - '.github/**'
+      - 'tools/**'
+      - 'installer/**'
+      - 'packaging/**'
+      - 'Directory.Build.props'
+      - 'Directory.Packages.props'
+      - 'global.json'
+  - labels: ['breaking']
+    title:
+      - '/^[a-z]+(\(.+\))?!:/i'
+    body:
+      - '/BREAKING CHANGE:/'

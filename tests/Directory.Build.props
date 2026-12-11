@@ -1,0 +1,13 @@
+<Project>
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <!--
+      Test code relaxations (see also [tests/**.cs] in .editorconfig):
+      CA1707 underscores in test names, CA2007 ConfigureAwait, CA1515 public test classes,
+      CA1063/CA1816 simple IDisposable fixtures, CA1849 sync-over-async in fakes.
+    -->
+    <NoWarn>$(NoWarn);CA1707;CA2007;CA1515;CA1063;CA1816;CA1849</NoWarn>
+  </PropertyGroup>
+</Project>

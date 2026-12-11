@@ -1,0 +1,31 @@
+# Build output
+bin/
+obj/
+artifacts/
+publish/
+TestResults/
+*.binlog
+coverage*.xml
+
+# IDE
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.user
+*.suo
+*.DotSettings.user
+
+# Node (cloud gateway)
+node_modules/
+.wrangler/
+.dev.vars
+
+# Local secrets and environment
+.env
+*.pfx
+*.p12
+
+# Local runtime evidence that may contain real screenshots
+uat-output/
+*.local.png

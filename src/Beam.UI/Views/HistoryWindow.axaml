@@ -1,0 +1,245 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Beam.UI.ViewModels"
+        xmlns:res="using:Beam.UI.Resources"
+        x:Class="Beam.UI.Views.HistoryWindow"
+        x:DataType="vm:HistoryViewModel"
+        Title="{x:Static res:HistoryStrings.WindowTitle}"
+        Icon="avares://Beam/Assets/beam.ico"
+        Width="900"
+        Height="600"
+        MinWidth="560"
+        MinHeight="360"
+        WindowStartupLocation="CenterScreen">
+  <Window.Resources>
+    <StreamGeometry x:Key="HistoryIcon.Edit">M4,17 L14.5,6.5 L17.5,9.5 L7,20 H4 Z M15.5,5.5 L17,4 L20,7 L18.5,8.5 Z</StreamGeometry>
+    <StreamGeometry x:Key="HistoryIcon.Folder">M3,5 H9 L11,7 H21 V19 H3 Z</StreamGeometry>
+    <StreamGeometry x:Key="HistoryIcon.Delete">M8,4 V3 H16 V4 H20 V6 H4 V4 Z M6,8 H18 L17,21 H7 Z</StreamGeometry>
+    <StreamGeometry x:Key="HistoryIcon.CloudOff">M19.35,10.04 C18.67,6.59 15.64,4 12,4 C10.52,4 9.15,4.43 8,5.17 L9.46,6.63 C10.22,6.23 11.08,6 12,6 C15.04,6 17.5,8.46 17.5,11.5 V12 H19 C20.66,12 22,13.34 22,15 C22,16.13 21.36,17.11 20.44,17.62 L21.89,19.07 C23.16,18.16 24,16.68 24,15 C24,12.36 21.95,10.22 19.35,10.04 Z M3,5.27 L5.75,8.01 C2.56,8.15 0,10.77 0,14 C0,17.31 2.69,20 6,20 H17.73 L19.73,22 L21,20.73 L4.27,4 Z M7.73,10 L15.73,18 H6 C3.79,18 2,16.21 2,14 C2,11.79 3.79,10 6,10 Z</StreamGeometry>
+  </Window.Resources>
+  <Window.Styles>
+    <Style Selector="Button.itemAction">
+      <Setter Property="Width" Value="34" />
+      <Setter Property="Height" Value="34" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.itemAction PathIcon">
+      <Setter Property="Width" Value="16" />
+      <Setter Property="Height" Value="16" />
+    </Style>
+    <Style Selector="Button.itemAction:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Opacity" Value="0.35" />
+    </Style>
+    <Style Selector="Border.badge">
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="Padding" Value="6,1" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="BorderBrush" Value="{DynamicResource BeamAccentForeground}" />
+    </Style>
+    <Style Selector="Border.badge TextBlock">
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="Foreground" Value="{DynamicResource BeamAccentForeground}" />
+    </Style>
+    <Style Selector="Border.badge.expired">
+      <Setter Property="BorderBrush" Value="{DynamicResource BeamErrorForeground}" />
+    </Style>
+    <Style Selector="Border.badge.expired TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource BeamErrorForeground}" />
+    </Style>
+    <Style Selector="ListBox#Entries ListBoxItem" x:DataType="vm:HistoryItemViewModel">
+      <Setter Property="Padding" Value="8,6" />
+      <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+    </Style>
+  </Window.Styles>
+
+  <DockPanel>
+    <!-- Header -->
+    <Border DockPanel.Dock="Top" Padding="16,12,12,8">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Grid.Column="0" Spacing="2">
+          <TextBlock Text="{x:Static res:HistoryStrings.Heading}" FontSize="20" FontWeight="SemiBold" />
+          <TextBlock Classes="hint" Text="{x:Static res:HistoryStrings.KeyboardHint}" />
+        </StackPanel>
+        <Button Grid.Column="1"
+                VerticalAlignment="Center"
+                Content="{x:Static res:HistoryStrings.Refresh}"
+                ToolTip.Tip="{x:Static res:HistoryStrings.RefreshToolTip}"
+                Command="{Binding RefreshCommand}" />
+      </Grid>
+    </Border>
+
+    <!-- Status bar -->
+    <Border DockPanel.Dock="Bottom"
+            Background="{DynamicResource BeamCardBackground}"
+            Padding="16,6">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Grid.Column="0"
+                   Text="{Binding StatusMessage}"
+                   IsVisible="{Binding HasStatus}"
+                   TextTrimming="CharacterEllipsis"
+                   VerticalAlignment="Center" />
+        <TextBlock Grid.Column="1"
+                   Classes="hint"
+                   Text="{Binding CountText}"
+                   VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+
+    <!-- Load error banner -->
+    <Border DockPanel.Dock="Top"
+            Margin="16,0,16,8"
+            Padding="12,8"
+            CornerRadius="6"
+            Background="{DynamicResource BeamCardBackground}"
+            IsVisible="{Binding HasLoadError}">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+        <TextBlock Grid.Column="0" Classes="error" Text="{Binding LoadError}" VerticalAlignment="Center" FontSize="13" />
+        <Button Grid.Column="1" Content="{x:Static res:HistoryStrings.Retry}" Command="{Binding RefreshCommand}" />
+      </Grid>
+    </Border>
+
+    <Panel>
+      <ListBox x:Name="Entries"
+               ItemsSource="{Binding Items}"
+               SelectedItem="{Binding SelectedItem}"
+               SelectionMode="Single"
+               Background="Transparent"
+               Margin="8,0,8,8"
+               AutomationProperties.Name="{x:Static res:HistoryStrings.ListName}">
+        <ListBox.KeyBindings>
+          <KeyBinding Gesture="Delete" Command="{Binding DeleteSelectedCommand}" />
+          <KeyBinding Gesture="Ctrl+C" Command="{Binding CopySelectedCommand}" />
+          <KeyBinding Gesture="Enter" Command="{Binding ReEditSelectedCommand}" />
+        </ListBox.KeyBindings>
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:HistoryItemViewModel">
+            <Grid ColumnDefinitions="Auto,*,Auto"
+                  ColumnSpacing="14"
+                  Background="Transparent"
+                  AutomationProperties.Name="{Binding AccessibleName}">
+              <Grid.ContextMenu>
+                <ContextMenu>
+                  <MenuItem Header="{x:Static res:HistoryStrings.CopyImage}" Command="{Binding CopyImageCommand}" InputGesture="Ctrl+C" />
+                  <MenuItem Header="{x:Static res:HistoryStrings.EditAgain}" Command="{Binding ReEditCommand}" InputGesture="Enter" />
+                  <MenuItem Header="{x:Static res:HistoryStrings.OpenLocation}" Command="{Binding OpenLocationCommand}" />
+                  <Separator />
+                  <MenuItem Header="{Binding UploadButtonText}" Command="{Binding UploadOrCopyLinkCommand}" />
+                  <MenuItem Header="{x:Static res:HistoryStrings.DeleteRemote}" Command="{Binding DeleteRemoteCommand}" IsVisible="{Binding IsUploaded}" />
+                  <Separator />
+                  <MenuItem Header="{x:Static res:HistoryStrings.Delete}" Command="{Binding DeleteCommand}" InputGesture="Delete" />
+                </ContextMenu>
+              </Grid.ContextMenu>
+
+              <!-- Thumbnail -->
+              <Border Grid.Column="0"
+                      Width="160"
+                      Height="100"
+                      CornerRadius="4"
+                      ClipToBounds="True"
+                      Background="{DynamicResource BeamCardBackground}">
+                <Image Source="{Binding Thumbnail}"
+                       Stretch="Uniform"
+                       RenderOptions.BitmapInterpolationMode="MediumQuality"
+                       AutomationProperties.Name="{x:Static res:HistoryStrings.ThumbnailName}" />
+              </Border>
+
+              <!-- Details -->
+              <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                <TextBlock Text="{Binding TimeText}" FontWeight="SemiBold" />
+                <TextBlock Classes="hint" Text="{Binding DetailsText}" />
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <Border Classes="badge" IsVisible="{Binding IsSaved}" ToolTip.Tip="{Binding SavedPath}">
+                    <TextBlock Text="{x:Static res:HistoryStrings.BadgeSaved}" />
+                  </Border>
+                  <Border Classes="badge" IsVisible="{Binding HasLiveLink}">
+                    <TextBlock Text="{x:Static res:HistoryStrings.BadgeUploaded}" />
+                  </Border>
+                  <Border Classes="badge expired" IsVisible="{Binding IsLinkExpired}">
+                    <TextBlock Text="{x:Static res:HistoryStrings.BadgeExpired}" />
+                  </Border>
+                </StackPanel>
+                <TextBlock Classes="hint" Text="{Binding ExpiryText}" IsVisible="{Binding IsUploaded}" />
+                <TextBlock Classes="hint"
+                           Text="{Binding LinkUrl}"
+                           IsVisible="{Binding HasLiveLink}"
+                           TextTrimming="CharacterEllipsis"
+                           ToolTip.Tip="{Binding LinkUrl}" />
+                <TextBlock Classes="error" Text="{Binding ErrorText}" IsVisible="{Binding HasError}" />
+              </StackPanel>
+
+              <!-- Actions -->
+              <StackPanel Grid.Column="2" Spacing="4" VerticalAlignment="Center" HorizontalAlignment="Right">
+                <StackPanel Orientation="Horizontal" Spacing="2" HorizontalAlignment="Right">
+                  <Button Classes="itemAction"
+                          Command="{Binding CopyImageCommand}"
+                          AutomationProperties.Name="{x:Static res:HistoryStrings.CopyImage}"
+                          ToolTip.Tip="{x:Static res:HistoryStrings.CopyImageToolTip}">
+                    <PathIcon Data="{StaticResource Icon.Copy}" />
+                  </Button>
+                  <Button Classes="itemAction"
+                          Command="{Binding ReEditCommand}"
+                          AutomationProperties.Name="{x:Static res:HistoryStrings.EditAgain}"
+                          ToolTip.Tip="{x:Static res:HistoryStrings.EditAgainToolTip}">
+                    <PathIcon Data="{StaticResource HistoryIcon.Edit}" />
+                  </Button>
+                  <Button Classes="itemAction"
+                          Command="{Binding OpenLocationCommand}"
+                          AutomationProperties.Name="{x:Static res:HistoryStrings.OpenLocation}"
+                          ToolTip.Tip="{x:Static res:HistoryStrings.OpenLocationToolTip}">
+                    <PathIcon Data="{StaticResource HistoryIcon.Folder}" />
+                  </Button>
+                  <Button Classes="itemAction"
+                          Command="{Binding DeleteRemoteCommand}"
+                          IsVisible="{Binding IsUploaded}"
+                          AutomationProperties.Name="{x:Static res:HistoryStrings.DeleteRemote}"
+                          ToolTip.Tip="{x:Static res:HistoryStrings.DeleteRemoteToolTip}">
+                    <PathIcon Data="{StaticResource HistoryIcon.CloudOff}" />
+                  </Button>
+                  <Button Classes="itemAction"
+                          Command="{Binding DeleteCommand}"
+                          AutomationProperties.Name="{x:Static res:HistoryStrings.Delete}"
+                          ToolTip.Tip="{x:Static res:HistoryStrings.DeleteToolTip}">
+                    <PathIcon Data="{StaticResource HistoryIcon.Delete}" />
+                  </Button>
+                </StackPanel>
+                <Button HorizontalAlignment="Right"
+                        Command="{Binding UploadOrCopyLinkCommand}"
+                        ToolTip.Tip="{Binding UploadButtonToolTip}"
+                        AutomationProperties.Name="{Binding UploadButtonText}">
+                  <StackPanel Orientation="Horizontal" Spacing="6">
+                    <PathIcon Width="14" Height="14" Data="{StaticResource Icon.Copy}" IsVisible="{Binding HasLiveLink}" />
+                    <PathIcon Width="14" Height="14" Data="{StaticResource Icon.Upload}" IsVisible="{Binding !HasLiveLink}" />
+                    <TextBlock Text="{Binding UploadButtonText}" />
+                  </StackPanel>
+                </Button>
+                <ProgressBar IsIndeterminate="True"
+                             MinWidth="0"
+                             Width="120"
+                             HorizontalAlignment="Right"
+                             IsVisible="{Binding IsBusy}"
+                             AutomationProperties.Name="{x:Static res:HistoryStrings.Working}" />
+              </StackPanel>
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <!-- Loading, empty and error states -->
+      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8" IsVisible="{Binding ShowLoading}">
+        <ProgressBar IsIndeterminate="True" Width="200" AutomationProperties.Name="{x:Static res:HistoryStrings.Loading}" />
+        <TextBlock Classes="hint" Text="{x:Static res:HistoryStrings.Loading}" HorizontalAlignment="Center" />
+      </StackPanel>
+      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8" MaxWidth="420" IsVisible="{Binding IsEmpty}">
+        <PathIcon Data="{StaticResource Icon.History}" Width="40" Height="40" Opacity="0.6" />
+        <TextBlock Text="{x:Static res:HistoryStrings.EmptyTitle}" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" />
+        <TextBlock Classes="hint" Text="{x:Static res:HistoryStrings.EmptyMessage}" TextAlignment="Center" />
+      </StackPanel>
+    </Panel>
+  </DockPanel>
+</Window>

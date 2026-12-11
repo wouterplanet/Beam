@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AboutLogoName" xml:space="preserve"><value>Beam logo</value></data>
+  <data name="AboutOpenWebsite" xml:space="preserve"><value>Website</value></data>
+  <data name="AboutTagline" xml:space="preserve"><value>A tool by Wouter Planet</value></data>
+  <data name="AboutThirdPartyNotices" xml:space="preserve"><value>Third-party notices</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>About Beam</value></data>
+  <data name="AboutVersion" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="ActionFailed" xml:space="preserve"><value>That action could not be completed.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="CaptureFailed" xml:space="preserve"><value>Beam could not capture the screen. Please try again.</value></data>
+  <data name="CaptureFailedTitle" xml:space="preserve"><value>Capture failed</value></data>
+  <data name="CloseCapture" xml:space="preserve"><value>Close (Esc)</value></data>
+  <data name="CloudNotConfiguredMessage" xml:space="preserve"><value>Cloud upload is not configured. Add a Cloudflare R2 bucket or an upload gateway in Settings to share links.</value></data>
+  <data name="CloudNotConfiguredTitle" xml:space="preserve"><value>Cloud upload not configured</value></data>
+  <data name="ColorBlack" xml:space="preserve"><value>Black</value></data>
+  <data name="ColorBlue" xml:space="preserve"><value>Blue</value></data>
+  <data name="ColorGreen" xml:space="preserve"><value>Green</value></data>
+  <data name="ColorRed" xml:space="preserve"><value>Red</value></data>
+  <data name="ColorWhite" xml:space="preserve"><value>White</value></data>
+  <data name="ColorYellow" xml:space="preserve"><value>Yellow</value></data>
+  <data name="CopiedTitle" xml:space="preserve"><value>Copied</value></data>
+  <data name="CopiedToClipboard" xml:space="preserve"><value>Copied to clipboard</value></data>
+  <data name="Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="CopyFailed" xml:space="preserve"><value>The clipboard is in use by another app. Please try again.</value></data>
+  <data name="CopyFailedTitle" xml:space="preserve"><value>Copy failed</value></data>
+  <data name="CopyToolTip" xml:space="preserve"><value>Copy to clipboard (Ctrl+C)</value></data>
+  <data name="CountdownCaption" xml:space="preserve"><value>Capturing in…</value></data>
+  <data name="CountdownTitle" xml:space="preserve"><value>Beam delayed capture</value></data>
+  <data name="CrashReportMessage" xml:space="preserve"><value>Beam closed unexpectedly or hit an error. Do you want to send this sanitized error report? It contains no screenshots, file contents or personal paths.</value></data>
+  <data name="CrashReportTitle" xml:space="preserve"><value>Send error report?</value></data>
+  <data name="Delay" xml:space="preserve"><value>Delayed capture</value></data>
+  <data name="DelaySecondsShort" xml:space="preserve"><value>{0}s</value></data>
+  <data name="DelayToolTip" xml:space="preserve"><value>Capture in {0} seconds</value></data>
+  <data name="DeleteAnnotation" xml:space="preserve"><value>Delete</value></data>
+  <data name="Discard" xml:space="preserve"><value>Discard</value></data>
+  <data name="DiscardCaptureMessage" xml:space="preserve"><value>Start a new capture and discard your current annotations?</value></data>
+  <data name="DiscardCaptureTitle" xml:space="preserve"><value>Discard current capture?</value></data>
+  <data name="DontSend" xml:space="preserve"><value>Don't send</value></data>
+  <data name="History" xml:space="preserve"><value>History</value></data>
+  <data name="HistoryCleanupMessage" xml:space="preserve"><value>Removed {0} old screenshot(s) from history to stay within your history limit.</value></data>
+  <data name="HistoryCleanupTitle" xml:space="preserve"><value>History cleaned up</value></data>
+  <data name="HotkeyConflictGuidance" xml:space="preserve"><value>Another app already uses this shortcut. Choose a different shortcut or close the other app.</value></data>
+  <data name="HotkeyConflictMessage" xml:space="preserve"><value>These shortcuts could not be registered: {0}.</value></data>
+  <data name="HotkeyConflictTitle" xml:space="preserve"><value>Shortcut unavailable</value></data>
+  <data name="HotkeyInvalidGuidance" xml:space="preserve"><value>This shortcut is not valid. Use a key with optional Ctrl, Alt, Shift or Win modifiers.</value></data>
+  <data name="HotkeyPrintScreenGuidance" xml:space="preserve"><value>Windows uses Print Screen to open Snipping Tool. Turn off "Use the Print screen key to open screen capture" in Windows Settings &gt; Accessibility &gt; Keyboard, then restart Beam.</value></data>
+  <data name="KeepEditing" xml:space="preserve"><value>Keep editing</value></data>
+  <data name="LinkCopied" xml:space="preserve"><value>Link copied to clipboard</value></data>
+  <data name="ModeElement" xml:space="preserve"><value>Element</value></data>
+  <data name="ModeFreeform" xml:space="preserve"><value>Freeform</value></data>
+  <data name="ModeMonitor" xml:space="preserve"><value>Monitor</value></data>
+  <data name="ModeRegion" xml:space="preserve"><value>Region</value></data>
+  <data name="ModeWindow" xml:space="preserve"><value>Window</value></data>
+  <data name="NoticesMissing" xml:space="preserve"><value>Third-party notices are not available in this build.</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="OpenSettings" xml:space="preserve"><value>Open settings</value></data>
+  <data name="ReEditFailed" xml:space="preserve"><value>This screenshot could not be opened for editing. The file may have been moved or deleted.</value></data>
+  <data name="ReEditFailedTitle" xml:space="preserve"><value>Cannot edit screenshot</value></data>
+  <data name="Redo" xml:space="preserve"><value>Redo</value></data>
+  <data name="Retry" xml:space="preserve"><value>Retry</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="SaveFailed" xml:space="preserve"><value>Beam could not save to {0}. Check that the folder exists and that you have permission to write to it.</value></data>
+  <data name="SaveFailedTitle" xml:space="preserve"><value>Save failed</value></data>
+  <data name="SaveToolTip" xml:space="preserve"><value>Save (Ctrl+S)</value></data>
+  <data name="SavedTitle" xml:space="preserve"><value>Saved</value></data>
+  <data name="SavedTo" xml:space="preserve"><value>Saved to {0}</value></data>
+  <data name="Send" xml:space="preserve"><value>Send</value></data>
+  <data name="Share" xml:space="preserve"><value>Share</value></data>
+  <data name="ShareFailed" xml:space="preserve"><value>Windows sharing could not be opened.</value></data>
+  <data name="ShareFailedTitle" xml:space="preserve"><value>Share failed</value></data>
+  <data name="ShareTitle" xml:space="preserve"><value>Beam screenshot</value></data>
+  <data name="ShareToolTip" xml:space="preserve"><value>Share</value></data>
+  <data name="ThicknessMedium" xml:space="preserve"><value>Medium</value></data>
+  <data name="ThicknessThick" xml:space="preserve"><value>Thick</value></data>
+  <data name="ThicknessThin" xml:space="preserve"><value>Thin</value></data>
+  <data name="ToolArrow" xml:space="preserve"><value>Arrow</value></data>
+  <data name="ToolBlur" xml:space="preserve"><value>Blur</value></data>
+  <data name="ToolCrop" xml:space="preserve"><value>Crop</value></data>
+  <data name="ToolLine" xml:space="preserve"><value>Line</value></data>
+  <data name="ToolPixelate" xml:space="preserve"><value>Pixelate</value></data>
+  <data name="ToolRectangle" xml:space="preserve"><value>Rectangle</value></data>
+  <data name="ToolRedact" xml:space="preserve"><value>Redact</value></data>
+  <data name="ToolSelect" xml:space="preserve"><value>Select</value></data>
+  <data name="ToolTipWithShortcut" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="TrayAbout" xml:space="preserve"><value>About Beam</value></data>
+  <data name="TrayCaptureElement" xml:space="preserve"><value>Capture element</value></data>
+  <data name="TrayCaptureFreeform" xml:space="preserve"><value>Capture freeform</value></data>
+  <data name="TrayCaptureMonitor" xml:space="preserve"><value>Capture monitor</value></data>
+  <data name="TrayCaptureRegion" xml:space="preserve"><value>Capture region</value></data>
+  <data name="TrayCaptureWindow" xml:space="preserve"><value>Capture window</value></data>
+  <data name="TrayDelayedCapture" xml:space="preserve"><value>Delayed capture</value></data>
+  <data name="TrayExit" xml:space="preserve"><value>Exit</value></data>
+  <data name="TrayHistory" xml:space="preserve"><value>History</value></data>
+  <data name="TraySettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="TrayToolTip" xml:space="preserve"><value>Beam</value></data>
+  <data name="Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>Beam {0} is available.</value></data>
+  <data name="UpdateAvailableTitle" xml:space="preserve"><value>Update available</value></data>
+  <data name="UpdateCheckFailed" xml:space="preserve"><value>Could not check for updates.</value></data>
+  <data name="UpdateCheckNow" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="UpdateChecking" xml:space="preserve"><value>Checking for updates…</value></data>
+  <data name="UpdateNotChecked" xml:space="preserve"><value>Updates have not been checked yet.</value></data>
+  <data name="UpdateOpenReleases" xml:space="preserve"><value>View release</value></data>
+  <data name="UpdateUpToDate" xml:space="preserve"><value>Beam is up to date.</value></data>
+  <data name="Upload" xml:space="preserve"><value>Upload</value></data>
+  <data name="UploadConfirmTitle" xml:space="preserve"><value>Upload screenshot</value></data>
+  <data name="UploadErrorNetwork" xml:space="preserve"><value>Network error. Check your connection and try again.</value></data>
+  <data name="UploadErrorRateLimited" xml:space="preserve"><value>Too many uploads. Wait a moment and try again.</value></data>
+  <data name="UploadErrorServer" xml:space="preserve"><value>The upload service returned an error. Please try again later.</value></data>
+  <data name="UploadErrorUnauthorized" xml:space="preserve"><value>The upload was rejected. Check your cloud credentials in Settings.</value></data>
+  <data name="UploadErrorUnknown" xml:space="preserve"><value>The upload failed.</value></data>
+  <data name="UploadPolicyClientThrottle" xml:space="preserve"><value>Beam limits how often you can upload.</value></data>
+  <data name="UploadPolicyGateway" xml:space="preserve"><value>The link expires after {0} day(s) and is rate limited by your upload gateway.</value></data>
+  <data name="UploadPolicyGatewayManaged" xml:space="preserve"><value>Your upload gateway decides how long the link lasts and rate limits uploads.</value></data>
+  <data name="UploadPolicyLifecycle" xml:space="preserve"><value>The link is public and is deleted by your bucket lifecycle rule after {0} day(s).</value></data>
+  <data name="UploadPolicyNoExpiry" xml:space="preserve"><value>The link is public and does not expire.</value></data>
+  <data name="UploadPolicyPresigned" xml:space="preserve"><value>The link is private and expires after {0} day(s).</value></data>
+  <data name="UploadPolicyUnknown" xml:space="preserve"><value>The link policy is unknown.</value></data>
+  <data name="UploadPreviewName" xml:space="preserve"><value>Screenshot preview</value></data>
+  <data name="UploadPrivacyNote" xml:space="preserve"><value>This screenshot will be uploaded to your configured cloud storage. Anyone with the link can view it until it expires.</value></data>
+  <data name="UploadSucceeded" xml:space="preserve"><value>Link copied: {0}</value></data>
+  <data name="UploadSucceededTitle" xml:space="preserve"><value>Uploaded</value></data>
+  <data name="UploadToolTip" xml:space="preserve"><value>Upload and copy link</value></data>
+  <data name="Watermark" xml:space="preserve"><value>Watermark</value></data>
+  <data name="WatermarkNotConfigured" xml:space="preserve"><value>Add watermark text in Settings first.</value></data>
+  <data name="ZoomIn" xml:space="preserve"><value>Zoom in</value></data>
+  <data name="ZoomOut" xml:space="preserve"><value>Zoom out</value></data>
+  <data name="ZoomReset" xml:space="preserve"><value>Reset zoom</value></data>
+</root>

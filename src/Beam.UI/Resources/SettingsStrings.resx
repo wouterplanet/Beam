@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AboutHeader" xml:space="preserve"><value>About</value></data>
+  <data name="AppearanceHeader" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Browse" xml:space="preserve"><value>Browse…</value></data>
+  <data name="BrowseFailed" xml:space="preserve"><value>The folder picker could not be opened. Type the folder path instead.</value></data>
+  <data name="BrowseTitle" xml:space="preserve"><value>Choose where Beam saves screenshots</value></data>
+  <data name="BrowseToolTip" xml:space="preserve"><value>Choose a folder</value></data>
+  <data name="CaptureHeader" xml:space="preserve"><value>Capture</value></data>
+  <data name="CheckForUpdatesHint" xml:space="preserve"><value>Beam checks GitHub Releases for a newer version and only tells you about it. Nothing is downloaded or installed automatically.</value></data>
+  <data name="CheckForUpdatesLabel" xml:space="preserve"><value>Check for updates automatically</value></data>
+  <data name="CloudAccountIdInvalid" xml:space="preserve"><value>The account ID is the 32-character hexadecimal ID shown in the Cloudflare dashboard.</value></data>
+  <data name="CloudBucketInvalid" xml:space="preserve"><value>Bucket names use 3–63 lowercase letters, digits and hyphens.</value></data>
+  <data name="CloudExpiryHint" xml:space="preserve"><value>Without a public base URL Beam shares presigned links. They stop working after this many days (at most 7).</value></data>
+  <data name="CloudExpiryLabel" xml:space="preserve"><value>Link expiry (days)</value></data>
+  <data name="CloudGatewayApiKey" xml:space="preserve"><value>Gateway API key</value></data>
+  <data name="CloudGatewayHeader" xml:space="preserve"><value>Upload gateway</value></data>
+  <data name="CloudGatewayHint" xml:space="preserve"><value>The gateway receives the image over HTTPS, stores it and returns the share link. Its link policy and retention are decided by the gateway.</value></data>
+  <data name="CloudGatewayUrl" xml:space="preserve"><value>Gateway URL</value></data>
+  <data name="CloudPrivacyNote" xml:space="preserve"><value>Beam never uploads automatically. A screenshot is only uploaded when you choose Upload and confirm it, and anyone with the link can open it.</value></data>
+  <data name="CloudProviderGateway" xml:space="preserve"><value>Upload gateway (HTTPS)</value></data>
+  <data name="CloudProviderHint" xml:space="preserve"><value>Choose Off to keep every screenshot on this PC.</value></data>
+  <data name="CloudProviderLabel" xml:space="preserve"><value>Share links with</value></data>
+  <data name="CloudProviderNone" xml:space="preserve"><value>Off (local only)</value></data>
+  <data name="CloudProviderR2" xml:space="preserve"><value>Cloudflare R2 (direct)</value></data>
+  <data name="CloudR2AccessKeyId" xml:space="preserve"><value>Access key ID</value></data>
+  <data name="CloudR2AccountId" xml:space="preserve"><value>Account ID</value></data>
+  <data name="CloudR2AccountIdPlaceholder" xml:space="preserve"><value>32-character account ID</value></data>
+  <data name="CloudR2Bucket" xml:space="preserve"><value>Bucket</value></data>
+  <data name="CloudR2Header" xml:space="preserve"><value>Cloudflare R2</value></data>
+  <data name="CloudR2PublicBaseUrl" xml:space="preserve"><value>Public base URL (optional)</value></data>
+  <data name="CloudR2PublicBaseUrlHint" xml:space="preserve"><value>Set this when the bucket is published through a custom domain or r2.dev URL; links then do not expire. Leave it empty to share expiring presigned links.</value></data>
+  <data name="CloudR2SecretAccessKey" xml:space="preserve"><value>Secret access key</value></data>
+  <data name="CloudStatusGateway" xml:space="preserve"><value>Links and retention follow your upload gateway's policy, which also rate limits uploads.</value></data>
+  <data name="CloudStatusHeader" xml:space="preserve"><value>Status</value></data>
+  <data name="CloudStatusIncomplete" xml:space="preserve"><value>Not ready yet. Still needed: {0}.</value></data>
+  <data name="CloudStatusOff" xml:space="preserve"><value>Cloud sharing is off. Screenshots stay on this PC.</value></data>
+  <data name="CloudTestConnection" xml:space="preserve"><value>Test connection</value></data>
+  <data name="CloudTestConnectionToolTip" xml:space="preserve"><value>Check the settings without uploading a screenshot</value></data>
+  <data name="CloudTestSucceeded" xml:space="preserve"><value>Connection succeeded.</value></data>
+  <data name="CloudTesting" xml:space="preserve"><value>Testing the connection…</value></data>
+  <data name="CloudUploadsPerMinuteHint" xml:space="preserve"><value>Limits how many uploads Beam starts per minute, to protect your bucket or gateway from accidental bursts.</value></data>
+  <data name="CloudUploadsPerMinuteLabel" xml:space="preserve"><value>Maximum uploads per minute</value></data>
+  <data name="CrashEndpointLabel" xml:space="preserve"><value>Report endpoint (HTTPS)</value></data>
+  <data name="CrashNoPendingReports" xml:space="preserve"><value>No crash reports are waiting.</value></data>
+  <data name="CrashPendingReports" xml:space="preserve"><value>{0} crash report(s) waiting for your review.</value></data>
+  <data name="CrashReportingHeader" xml:space="preserve"><value>Crash reports</value></data>
+  <data name="CrashReportingHint" xml:space="preserve"><value>Off by default. When on, Beam asks before sending each report and shows exactly what will be sent. Reports never include screenshots or clipboard contents.</value></data>
+  <data name="CrashReportingLabel" xml:space="preserve"><value>Offer to send crash reports</value></data>
+  <data name="CrashReviewPending" xml:space="preserve"><value>Review reports…</value></data>
+  <data name="CrashReviewPendingToolTip" xml:space="preserve"><value>Review each waiting report and choose whether to send it</value></data>
+  <data name="CredentialStoreNote" xml:space="preserve"><value>Keys are stored in Windows Credential Manager for your account only. They are never written to the settings file or shown again.</value></data>
+  <data name="DefaultCaptureModeHint" xml:space="preserve"><value>Used when you click the tray icon or start a delayed capture from the tray menu.</value></data>
+  <data name="DefaultCaptureModeLabel" xml:space="preserve"><value>Default capture mode</value></data>
+  <data name="DesktopShortcutHint" xml:space="preserve"><value>Opening the shortcut starts a region capture right away.</value></data>
+  <data name="DesktopShortcutLabel" xml:space="preserve"><value>Show a capture shortcut on the desktop</value></data>
+  <data name="ErrorHistoryLimitRange" xml:space="preserve"><value>Enter a whole number from {0} to {1}. Beam keeps the last valid limit until then.</value></data>
+  <data name="ErrorHotkeyDuplicate" xml:space="preserve"><value>This shortcut is already used by another Beam action.</value></data>
+  <data name="ErrorHotkeyInvalid" xml:space="preserve"><value>This shortcut is not valid.</value></data>
+  <data name="ErrorOtherSettingInvalid" xml:space="preserve"><value>This change was not saved because another setting needs attention: {0}</value></data>
+  <data name="ErrorSaveFolderInvalid" xml:space="preserve"><value>Enter a full folder path, for example C:\Users\you\Pictures\Beam.</value></data>
+  <data name="ErrorSaveFolderInvalidCharacters" xml:space="preserve"><value>Folder names can't contain any of these characters: &lt; &gt; : " | ? *</value></data>
+  <data name="ErrorUnknown" xml:space="preserve"><value>This value is not valid.</value></data>
+  <data name="ErrorUrlNotHttps" xml:space="preserve"><value>Enter a complete https:// address.</value></data>
+  <data name="ErrorWatermarkColorInvalid" xml:space="preserve"><value>Enter a color as #RRGGBB or #AARRGGBB.</value></data>
+  <data name="HistoryHeader" xml:space="preserve"><value>History</value></data>
+  <data name="HistoryLimitHint" xml:space="preserve"><value>Between {0} and {1} screenshots. Older entries are removed when the limit is reached or after {2} days.</value></data>
+  <data name="HistoryLocalNote" xml:space="preserve"><value>History is kept on this PC only. Removing an entry does not delete a copy you saved or uploaded.</value></data>
+  <data name="HistoryMaxCountLabel" xml:space="preserve"><value>Screenshots to keep in history</value></data>
+  <data name="HotkeyClear" xml:space="preserve"><value>Clear</value></data>
+  <data name="HotkeyClearName" xml:space="preserve"><value>Clear the shortcut for {0}</value></data>
+  <data name="HotkeyClearToolTip" xml:space="preserve"><value>Remove this shortcut</value></data>
+  <data name="HotkeyDuplicate" xml:space="preserve"><value>This shortcut is already used for "{0}". Choose another one or clear it there first.</value></data>
+  <data name="HotkeyNeedsModifier" xml:space="preserve"><value>Add Ctrl, Alt, Shift or Win to this key. Only Print Screen, Pause, Scroll Lock and F13–F24 work on their own.</value></data>
+  <data name="HotkeyNotAssigned" xml:space="preserve"><value>Not assigned</value></data>
+  <data name="HotkeyPressKeys" xml:space="preserve"><value>Press the new shortcut…</value></data>
+  <data name="HotkeyRecord" xml:space="preserve"><value>Change</value></data>
+  <data name="HotkeyRecordName" xml:space="preserve"><value>Change the shortcut for {0}</value></data>
+  <data name="HotkeyRecordToolTip" xml:space="preserve"><value>Record a new shortcut</value></data>
+  <data name="HotkeyRecordingHint" xml:space="preserve"><value>Press the keys now. Esc cancels, Backspace removes the shortcut.</value></data>
+  <data name="HotkeyRetry" xml:space="preserve"><value>Try again</value></data>
+  <data name="HotkeyRetryName" xml:space="preserve"><value>Try the shortcut for {0} again</value></data>
+  <data name="HotkeyRetryToolTip" xml:space="preserve"><value>Check again whether the other app has released this shortcut</value></data>
+  <data name="HotkeyStatusActive" xml:space="preserve"><value>Active</value></data>
+  <data name="HotkeyStatusInvalid" xml:space="preserve"><value>Not a valid shortcut</value></data>
+  <data name="HotkeyStatusNotRegistered" xml:space="preserve"><value>Not active yet</value></data>
+  <data name="HotkeyStatusUnavailable" xml:space="preserve"><value>Unavailable: another app or Windows uses this shortcut</value></data>
+  <data name="HotkeyUnsupportedKey" xml:space="preserve"><value>That key cannot be used. Use a letter, digit, function key, Print Screen or a navigation key.</value></data>
+  <data name="HotkeysFootnote" xml:space="preserve"><value>Shortcuts work in every app while Beam runs in the tray. Changes apply immediately.</value></data>
+  <data name="HotkeysIntro" xml:space="preserve"><value>Choose the keyboard shortcuts that start a capture.</value></data>
+  <data name="LogsHeader" xml:space="preserve"><value>Logs</value></data>
+  <data name="LogsHint" xml:space="preserve"><value>Local log files help diagnose problems. They stay on this PC and never contain screenshots or secrets.</value></data>
+  <data name="NavigationName" xml:space="preserve"><value>Settings sections</value></data>
+  <data name="NoTelemetryStatement" xml:space="preserve"><value>Beam does not collect telemetry or usage data. Nothing leaves this PC unless you upload a screenshot or choose to send a crash report. The only exception is the automatic update check, which asks GitHub for the latest version; you can turn it off under General.</value></data>
+  <data name="NotificationsHeader" xml:space="preserve"><value>Notifications and updates</value></data>
+  <data name="NumberDecrease" xml:space="preserve"><value>Decrease</value></data>
+  <data name="NumberIncrease" xml:space="preserve"><value>Increase</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Open folder</value></data>
+  <data name="OpenFolderFailed" xml:space="preserve"><value>The folder could not be opened.</value></data>
+  <data name="OpenFolderToolTip" xml:space="preserve"><value>Open the folder in File Explorer</value></data>
+  <data name="OpenHistory" xml:space="preserve"><value>Open history</value></data>
+  <data name="OpenLogsFolder" xml:space="preserve"><value>Open logs folder</value></data>
+  <data name="PercentFormat" xml:space="preserve"><value>{0}%</value></data>
+  <data name="PositionBottomLeft" xml:space="preserve"><value>Bottom left</value></data>
+  <data name="PositionBottomRight" xml:space="preserve"><value>Bottom right</value></data>
+  <data name="PositionCenter" xml:space="preserve"><value>Center</value></data>
+  <data name="PositionTopLeft" xml:space="preserve"><value>Top left</value></data>
+  <data name="PositionTopRight" xml:space="preserve"><value>Top right</value></data>
+  <data name="ResetConfirm" xml:space="preserve"><value>Reset</value></data>
+  <data name="ResetMessage" xml:space="preserve"><value>All settings, including shortcuts, will return to their defaults. Your history and the cloud keys stored in Windows Credential Manager are kept.</value></data>
+  <data name="ResetTitle" xml:space="preserve"><value>Reset settings?</value></data>
+  <data name="ResetToDefaults" xml:space="preserve"><value>Reset to defaults</value></data>
+  <data name="ResetToDefaultsToolTip" xml:space="preserve"><value>Restore the default settings</value></data>
+  <data name="SaveFolderHeader" xml:space="preserve"><value>Saving</value></data>
+  <data name="SaveFolderHint" xml:space="preserve"><value>Saved screenshots are written here as PNG files. Leave empty to use the default folder shown in the box.</value></data>
+  <data name="SaveFolderLabel" xml:space="preserve"><value>Save screenshots to</value></data>
+  <data name="SecretNotStored" xml:space="preserve"><value>Not stored</value></data>
+  <data name="SecretRemove" xml:space="preserve"><value>Remove</value></data>
+  <data name="SecretRemoveFailed" xml:space="preserve"><value>The key could not be removed from Windows Credential Manager.</value></data>
+  <data name="SecretRemoveToolTip" xml:space="preserve"><value>Delete the stored key from Windows Credential Manager</value></data>
+  <data name="SecretSave" xml:space="preserve"><value>Save key</value></data>
+  <data name="SecretSaveFailed" xml:space="preserve"><value>The key could not be stored in Windows Credential Manager.</value></data>
+  <data name="SecretSaveToolTip" xml:space="preserve"><value>Store the key in Windows Credential Manager</value></data>
+  <data name="SecretStored" xml:space="preserve"><value>Stored securely. Enter a new key to replace it.</value></data>
+  <data name="SectionCloud" xml:space="preserve"><value>Cloud sharing</value></data>
+  <data name="SectionGeneral" xml:space="preserve"><value>General</value></data>
+  <data name="SectionHotkeys" xml:space="preserve"><value>Shortcuts</value></data>
+  <data name="SectionPrivacy" xml:space="preserve"><value>Privacy</value></data>
+  <data name="SectionSaving" xml:space="preserve"><value>Saving and history</value></data>
+  <data name="SectionWatermark" xml:space="preserve"><value>Watermark</value></data>
+  <data name="ShortcutCreateFailed" xml:space="preserve"><value>The desktop shortcut could not be created.</value></data>
+  <data name="ShortcutRemoveFailed" xml:space="preserve"><value>The desktop shortcut could not be removed.</value></data>
+  <data name="ShowNotificationsHint" xml:space="preserve"><value>Short confirmations such as "Copied to clipboard". Errors are always shown.</value></data>
+  <data name="ShowNotificationsLabel" xml:space="preserve"><value>Show notifications</value></data>
+  <data name="StartWithWindowsLabel" xml:space="preserve"><value>Start Beam when I sign in to Windows</value></data>
+  <data name="StartupHeader" xml:space="preserve"><value>Startup</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Dark</value></data>
+  <data name="ThemeLabel" xml:space="preserve"><value>Theme</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Light</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Use Windows setting</value></data>
+  <data name="WatermarkColorLabel" xml:space="preserve"><value>Color</value></data>
+  <data name="WatermarkFontSizeLabel" xml:space="preserve"><value>Font size</value></data>
+  <data name="WatermarkIntro" xml:space="preserve"><value>Turn the watermark on for a capture with the watermark button in the editor toolbar. When it is on, it is added to the copied, saved and uploaded image.</value></data>
+  <data name="WatermarkOpacityLabel" xml:space="preserve"><value>Opacity</value></data>
+  <data name="WatermarkPositionLabel" xml:space="preserve"><value>Position</value></data>
+  <data name="WatermarkPreviewHeader" xml:space="preserve"><value>Preview</value></data>
+  <data name="WatermarkPreviewHint" xml:space="preserve"><value>The preview shows a 800 × 450 screenshot; on a real capture the text keeps its size in pixels.</value></data>
+  <data name="WatermarkPreviewPlaceholder" xml:space="preserve"><value>Your watermark text</value></data>
+  <data name="WatermarkSwatchesName" xml:space="preserve"><value>Preset colors</value></data>
+  <data name="WatermarkTextLabel" xml:space="preserve"><value>Text</value></data>
+  <data name="WatermarkTextPlaceholder" xml:space="preserve"><value>For example © Your Name</value></data>
+  <data name="WindowTitle" xml:space="preserve"><value>Beam Settings</value></data>
+</root>

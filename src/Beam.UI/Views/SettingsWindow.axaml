@@ -1,0 +1,72 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Beam.UI.ViewModels"
+        xmlns:views="using:Beam.UI.Views"
+        xmlns:res="using:Beam.UI.Resources"
+        x:Class="Beam.UI.Views.SettingsWindow"
+        x:DataType="vm:SettingsViewModel"
+        Title="{x:Static res:SettingsStrings.WindowTitle}"
+        Icon="avares://Beam/Assets/beam.ico"
+        Width="820"
+        Height="600"
+        MinWidth="640"
+        MinHeight="420"
+        WindowStartupLocation="CenterScreen">
+  <Window.DataTemplates>
+    <DataTemplate DataType="vm:SettingsGeneralViewModel">
+      <views:SettingsGeneralView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:SettingsHotkeysViewModel">
+      <views:SettingsHotkeysView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:SettingsSavingViewModel">
+      <views:SettingsSavingView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:SettingsWatermarkViewModel">
+      <views:SettingsWatermarkView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:SettingsCloudViewModel">
+      <views:SettingsCloudView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:SettingsPrivacyViewModel">
+      <views:SettingsPrivacyView />
+    </DataTemplate>
+  </Window.DataTemplates>
+
+  <Grid ColumnDefinitions="210,*">
+    <Border Grid.Column="0" Background="{DynamicResource BeamCardBackground}">
+      <DockPanel Margin="8,16,8,12">
+        <Button DockPanel.Dock="Bottom"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Center"
+                Margin="4,12,4,0"
+                Content="{x:Static res:SettingsStrings.ResetToDefaults}"
+                ToolTip.Tip="{x:Static res:SettingsStrings.ResetToDefaultsToolTip}"
+                Command="{Binding ResetToDefaultsCommand}" />
+        <ListBox x:Name="Navigation"
+                 ItemsSource="{Binding Sections}"
+                 SelectedItem="{Binding SelectedSection}"
+                 SelectionMode="AlwaysSelected"
+                 Background="Transparent"
+                 AutomationProperties.Name="{x:Static res:SettingsStrings.NavigationName}">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:SettingsNavItem">
+              <TextBlock Text="{Binding Title}" Margin="4,2" />
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+    </Border>
+
+    <ScrollViewer x:Name="PageScroller" Grid.Column="1" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="28,16,28,28" MaxWidth="680" HorizontalAlignment="Stretch">
+        <TextBlock Text="{Binding SelectedSection.Title, FallbackValue=''}" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,4" />
+        <TextBlock Classes="error"
+                   Text="{Binding SelectedSection.Page.SectionError, FallbackValue=''}"
+                   IsVisible="{Binding SelectedSection.Page.HasSectionError, FallbackValue=False}"
+                   Margin="0,4" />
+        <ContentControl Content="{Binding SelectedSection.Page, FallbackValue={x:Null}}" />
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</Window>
