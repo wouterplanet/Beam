@@ -1,0 +1,3 @@
+This file marks an installed Beam build. Its presence beside Beam.exe makes Beam keep settings in
+%AppData%\Beam instead of beside the executable. The installer adds it; the portable ZIP omits it.
+Do not delete it while Beam is installed.

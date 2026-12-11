@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.version.1.12.0.schema.json
+# Template: tools/New-WingetManifest.ps1 replaces the __TOKENS__. Do not submit this file directly.
+
+PackageIdentifier: WouterPlanet.Beam
+PackageVersion: __VERSION__
+DefaultLocale: en-US
+ManifestType: version
+ManifestVersion: 1.12.0

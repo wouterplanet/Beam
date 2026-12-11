@@ -1,0 +1,210 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+  # Tests that need a real interactive desktop are tagged Category=Interactive and run manually.
+  TEST_FILTER: Category!=Interactive
+
+jobs:
+  build-test:
+    name: Build and test (x64)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore Beam.slnx
+
+      - name: Build
+        run: dotnet build Beam.slnx -c Release --no-restore
+
+      - name: Test
+        run: >-
+          dotnet test Beam.slnx -c Release --no-build
+          --filter "$env:TEST_FILTER"
+          --logger trx
+          --results-directory TestResults
+          --collect "XPlat Code Coverage"
+
+      - name: Require test results
+        shell: pwsh
+        run: |
+          $trx = @(Get-ChildItem -Path TestResults -Filter *.trx -Recurse -ErrorAction SilentlyContinue)
+          if ($trx.Count -eq 0) { throw 'No test results were produced; are the test projects in Beam.slnx?' }
+          Write-Output "Found $($trx.Count) TRX file(s)."
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-results-x64
+          path: TestResults
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Scan for vulnerable NuGet packages
+        shell: pwsh
+        run: ./tools/Test-VulnerablePackages.ps1 -NoRestore
+
+  build-test-arm64:
+    name: Build and test (ARM64)
+    runs-on: windows-11-arm
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore Beam.slnx
+
+      - name: Build
+        run: dotnet build Beam.slnx -c Release --no-restore
+
+      - name: Test
+        run: >-
+          dotnet test Beam.slnx -c Release --no-build
+          --filter "$env:TEST_FILTER"
+          --logger trx
+          --results-directory TestResults
+
+      - name: Require test results
+        shell: pwsh
+        run: |
+          $trx = @(Get-ChildItem -Path TestResults -Filter *.trx -Recurse -ErrorAction SilentlyContinue)
+          if ($trx.Count -eq 0) { throw 'No test results were produced; are the test projects in Beam.slnx?' }
+          Write-Output "Found $($trx.Count) TRX file(s)."
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-results-arm64
+          path: TestResults
+          if-no-files-found: warn
+          retention-days: 14
+
+  publish:
+    name: Publish portable (${{ matrix.rid }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rid: win-x64
+            os: windows-latest
+          - rid: win-arm64
+            os: windows-11-arm
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Publish self-contained single-file ZIP
+        shell: pwsh
+        env:
+          RID: ${{ matrix.rid }}
+        run: ./tools/Publish-Beam.ps1 -Runtime $env:RID -VersionSuffix "ci.$env:GITHUB_RUN_NUMBER"
+
+      - name: Upload portable ZIP
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: beam-portable-${{ matrix.rid }}
+          path: artifacts/publish/*.zip
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+
+  gateway:
+    name: Gateway tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    defaults:
+      run:
+        working-directory: cloud/worker
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci --no-audit --no-fund
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Audit dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm audit --audit-level=high
+          else
+            echo "No package-lock.json; nothing to audit."
+          fi
+
+      - name: Test
+        run: node --test
+
+  dependency-review:
+    name: Dependency review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Review dependency changes
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high

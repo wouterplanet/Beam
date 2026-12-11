@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.12.0.schema.json
+# Template: tools/New-WingetManifest.ps1 replaces the __TOKENS__. Do not submit this file directly.
+
+PackageIdentifier: WouterPlanet.Beam
+PackageVersion: __VERSION__
+PackageLocale: en-US
+Publisher: Wouter Planet
+PublisherUrl: https://github.com/wouterplanet
+PublisherSupportUrl: https://github.com/wouterplanet/Beam/issues
+Author: Wouter Planet
+PackageName: Beam
+PackageUrl: https://github.com/wouterplanet/Beam
+# TODO(owner): replace with the selected license (and add LicenseUrl) before any winget-pkgs submission.
+License: Copyright (c) Wouter Planet. License not yet selected.
+Copyright: Copyright (c) Wouter Planet
+ShortDescription: Fast screenshot capture, annotation and clipboard sharing for Windows 11.
+Description: |-
+  Beam is a speed-first screenshot utility for Windows 11 on x64 and ARM64.
+  Capture a region, window, monitor or UI element, annotate inline and copy the result to the clipboard,
+  save it, or optionally share it through your own Cloudflare R2 gateway.
+Tags:
+  - annotation
+  - clipboard
+  - screen-capture
+  - screenshot
+  - snipping-tool
+ReleaseNotesUrl: https://github.com/wouterplanet/Beam/releases/tag/v__VERSION__
+ManifestType: defaultLocale
+ManifestVersion: 1.12.0
