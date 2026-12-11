@@ -15,4 +15,9 @@ _Last updated: 2026-12-11._
 | CI | ci.yml (x64 + ARM64 build/test, vulnerability scan, publish matrix, gateway tests, dependency review), CodeQL, Release Drafter, draft-only release workflow |
 | Open owner decisions | Licence (DST-04), signing certificate, branch protection, cloud test resources, working-set budget definition |
 
-Next: open the PR; confirm the CI run on x64 and ARM64; run [docs/uat/interactive-uat-checklist.md](docs/uat/interactive-uat-checklist.md) on a physical desktop. Tasks and traceability: [TASKS.md](TASKS.md). Handoff: [HANDOFF.md](HANDOFF.md).
+Next:
+- Open the PR at <https://github.com/wouterplanet/Beam/pull/new/feature/beam-v3-implementation>. The branch is pushed, but the agent's `gh` account (an Enterprise Managed User) is read-only on this repository, so it could not open the PR.
+- Confirm the first CI run on x64 and ARM64.
+- Run [docs/uat/interactive-uat-checklist.md](docs/uat/interactive-uat-checklist.md) on a physical desktop.
+
+Tasks and traceability: [TASKS.md](TASKS.md). Handoff: [HANDOFF.md](HANDOFF.md).

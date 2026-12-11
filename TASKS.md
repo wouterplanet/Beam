@@ -22,7 +22,7 @@ States: Ready, In progress, Blocked, Implemented (unverified), Verified.
 | M5-01 | R2 providers, credential protection, gateway and expiry | EXP-03, EXP-05, EXP-06, SEC-01 | Implemented (unverified) | SigV4 checked against AWS examples; provider tests with mocked HTTP; Credential Manager tests; gateway `node --test` 31/31. Live R2 is blocked (no authorized credentials). |
 | M5-02 | Upload preview, links, retry, deletion and integration tests | EXP-04, HIS-04, SEC-04 | Verified (mocked) | `UploadConfirmViewModelTests`, `CloudTests`, `SettingsCloudTests` |
 | M6-01 | Packaging, installer, winget, update notifications | DST-01, DST-02, DST-03 | Verified (x64) | Publish scripts; installer silent install/uninstall round trip; `GitHubUpdateCheckerTests`, `UninstallCleanerTests`. The ARM64 build was not run (no ARM64 hardware). |
-| M6-02 | Release Drafter, release workflows, documentation | TEC-04, DST-04, DST-05 | Implemented (unverified) | Workflows with pinned SHAs (verified upstream); README, CONTRIBUTING, CHANGELOG. The workflows run once the PR is open; branch protection must be set manually. |
+| M6-02 | Release Drafter, release workflows, documentation | TEC-04, DST-04, DST-05 | Implemented (unverified) | Workflows with pinned SHAs (verified upstream); README, CONTRIBUTING, CHANGELOG. The workflows pass `actionlint` but have not run on GitHub yet, because the PR could not be opened by the agent's read-only `gh` account. Branch protection must be set manually. |
 | UAT-FIX | Fix tester defects D-01..D-08 and UX notes UX-5/UX-7 | UX-02..06, SEC-01, HIS-01..08 | Verified | Commits 5439295 and 417d2ed; new UI tests; UIA retest PASS on the final x64 EXE (see the "Retest after fixes" section of the [tester report](docs/uat/2026-12-11-tester-uia-report.md)) |
 | FINAL | Full regression, UAT, benchmarks, traceability and report | All | Implemented (unverified) | [Final report](docs/final-report.md): 600 tests passed, 0 failed, 3 skipped (blocked). Interactive UAT is blocked; see the [UAT checklist](docs/uat/interactive-uat-checklist.md). |
 
@@ -37,3 +37,4 @@ States: Ready, In progress, Blocked, Implemented (unverified), Verified.
 | Code signing | No `BEAM_SIGNING_CERT_BASE64` secret | Owner decision and secret |
 | Licence (DST-04) | Owner decision required | Choose the licence; update LICENSE and the winget manifest |
 | Branch protection and required checks | Repository admin setting | Configure in GitHub settings |
+| Pull request and first GitHub Actions run | The agent's `gh` account (Enterprise Managed User) has read-only access to `wouterplanet/Beam`. The branch was pushed, but `gh pr create` returned "Unauthorized". | Owner opens the PR from `feature/beam-v3-implementation` and confirms CI is green |

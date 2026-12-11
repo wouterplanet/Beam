@@ -24,11 +24,12 @@
   - No R2 or test-bucket credentials.
   - No signing certificate (`BEAM_SIGNING_CERT_BASE64`).
   - The licence (DST-04) and branch protection need owner decisions.
+  - The PR could not be opened from this environment (the `gh` account is read-only), so GitHub Actions has never run. The workflows pass `actionlint` only.
   - The idle total working set is 85 MB against a 50 MB budget (private working set: 15.6 MB); the budget definition needs an owner decision.
 - **Next exact task and prerequisites:**
-  1. Confirm CI is green on the PR (x64 and ARM64).
+  1. Open the PR at https://github.com/wouterplanet/Beam/pull/new/feature/beam-v3-implementation, using an account with write access. The agent's `gh` account is an Enterprise Managed User with read-only access, so `gh pr create` returned "Unauthorized". Opening the PR runs CI for the first time; confirm it is green (x64 and ARM64, CodeQL, dependency review).
   2. On a signed-in Windows 11 desktop, run the interactive UAT checklist and `dotnet test`. The skipped tests must pass there.
   3. Then work through the remaining validation steps in the [final report](docs/final-report.md#exact-remaining-validation-steps).
-- **PR or issue reference (if available):** Pending; added once the PR is open.
+- **PR or issue reference (if available):** None yet; the PR could not be created (see next task 1). Branch: https://github.com/wouterplanet/Beam/tree/feature/beam-v3-implementation
 
 Never include credentials, clipboard contents or sensitive captures.

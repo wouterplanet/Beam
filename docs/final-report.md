@@ -138,7 +138,7 @@ Statuses:
 | TEC-01 | Verified | Project boundaries; DI composition validated on build (`ValidateOnBuild`) |
 | TEC-02 | Verified | Measured spike and ADR 0002 |
 | TEC-03 | Verified | Unit, integration and headless UI suites; structured file logging (`FileLoggerProvider` via Microsoft.Extensions.Logging); .NET analyzers (`AnalysisLevel` latest, warnings as errors in Release); CodeQL workflow |
-| TEC-04 | Implemented (unverified) | Workflows authored and pins verified; first GitHub run pending on the PR. **Branch protection blocked** (admin setting). |
+| TEC-04 | Implemented (unverified) | Workflows authored and pins verified; `actionlint` 1.7.12 passes for all four. **No GitHub Actions run yet**: CI triggers on `pull_request` and pushes to `main`, and opening the PR was blocked (see remaining step 8). **Branch protection blocked** (admin setting). |
 | DST-01 | Implemented (unverified) | EXE, ZIP and installer built; installer round trip verified (x64); winget not submitted (needs a published release) |
 | DST-02 | Verified | GitHubUpdateCheckerTests, SemVersionTests (notification only) |
 | DST-03 | Verified | UninstallCleanerTests and the real installer round trip (exports preserved, remote objects untouched) |
@@ -180,4 +180,4 @@ All artifacts are unsigned (no signing certificate). Winget manifests are templa
 5. Validate multi-monitor setups with mixed DPI, negative coordinates and HDR.
 6. Follow [r2-setup.md](cloud/r2-setup.md) with authorized test buckets to validate upload, expiry, delete and the gateway rate limit.
 7. Decide the licence (DST-04), signing certificate and working-set budget. Enable branch protection with the CI checks required.
-8. Confirm the PR's CI run (x64 + ARM64) is green. Then the release workflow can produce a draft release; publishing remains a separate, authorized step.
+8. Open the pull request from `feature/beam-v3-implementation` into `main` at <https://github.com/wouterplanet/Beam/pull/new/feature/beam-v3-implementation>. The branch is pushed. The agent's `gh` account is an Enterprise Managed User with read-only access to this public repository, so `gh pr create` failed with "Unauthorized". Opening the PR starts CI for the first time; confirm the x64 + ARM64 jobs, CodeQL and dependency review are green. Then the release workflow can produce a draft release; publishing remains a separate, authorized step.
