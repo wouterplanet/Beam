@@ -25,6 +25,20 @@ Every number below was measured on the machine described here, on the date shown
 
 > This environment is not representative of user hardware: there is no GPU, and the display is a remote adapter. Repeat every measurement on physical Windows 11 x64 and ARM64 hardware before release.
 
+### Re-check on the final build (commit 417d2ed)
+
+The main tables below were measured on an earlier build of `feature/beam-v3-implementation` (commit 1bc2c9f plus the benchmark tooling). The changes since then are mostly in the Settings and History UI. The main measurements were repeated on the same machine against commit 417d2ed and the final `win-x64` EXE (193.7 MB), using the same method:
+
+| Measurement | Re-check result |
+|---|---|
+| `export.copy.total.1080p` (30 iterations, 3 warm-up) | median 66.11 ms, p95 89.78 ms; clipboard round trip pixel-identical |
+| `export.copy.total.4K` | median 256.24 ms, p95 293.12 ms |
+| Startup, launch to "Beam started" (runs 2–7 of 7) | median 287.5 ms, range 284–324 ms |
+| Idle over 72.9 s | CPU 0.035 % of the machine; private working set 15.6 MB average; total working set 86.8 MB average |
+| `capture.gdi.desktop` | BLOCKED: `BitBlt` error 5, no input desktop |
+
+These agree with the original figures within run-to-run noise, so the verdicts below still apply.
+
 ## Summary against the budgets
 
 | Budget | Result | Verdict |
