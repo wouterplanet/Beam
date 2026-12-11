@@ -1,0 +1,45 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Beam.UI.ViewModels"
+             xmlns:res="using:Beam.UI.Resources"
+             x:Class="Beam.UI.Views.SettingsSavingView"
+             x:DataType="vm:SettingsSavingViewModel">
+  <StackPanel Spacing="6">
+    <TextBlock Classes="sectionHeader" Text="{x:Static res:SettingsStrings.SaveFolderHeader}" />
+    <TextBlock Text="{x:Static res:SettingsStrings.SaveFolderLabel}" />
+    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+      <TextBox Grid.Column="0"
+               Text="{Binding SaveFolder}"
+               Watermark="{Binding DefaultSaveFolder}"
+               AutomationProperties.Name="{x:Static res:SettingsStrings.SaveFolderLabel}" />
+      <Button Grid.Column="1"
+              Content="{x:Static res:SettingsStrings.Browse}"
+              ToolTip.Tip="{x:Static res:SettingsStrings.BrowseToolTip}"
+              Click="OnBrowseClick" />
+      <Button Grid.Column="2"
+              Content="{x:Static res:SettingsStrings.OpenFolder}"
+              ToolTip.Tip="{x:Static res:SettingsStrings.OpenFolderToolTip}"
+              Command="{Binding OpenSaveFolderCommand}" />
+    </Grid>
+    <TextBlock Classes="error" Text="{Binding SaveFolderError}" IsVisible="{Binding HasSaveFolderError}" TextWrapping="Wrap" />
+    <TextBlock Classes="hint" Text="{x:Static res:SettingsStrings.SaveFolderHint}" TextWrapping="Wrap" />
+    <TextBlock Classes="error" Text="{Binding ActionError}" IsVisible="{Binding HasActionError}" />
+
+    <TextBlock Classes="sectionHeader" Text="{x:Static res:SettingsStrings.HistoryHeader}" />
+    <TextBlock Text="{x:Static res:SettingsStrings.HistoryMaxCountLabel}" />
+    <NumericUpDown Value="{Binding HistoryMaxCount}"
+                   Minimum="{Binding MinHistoryCount}"
+                   Maximum="{Binding MaxHistoryCount}"
+                   Increment="10"
+                   FormatString="0"
+                   ClipValueToMinMax="True"
+                   Width="180"
+                   HorizontalAlignment="Left"
+                   AutomationProperties.Name="{x:Static res:SettingsStrings.HistoryMaxCountLabel}" />
+    <TextBlock Classes="hint" Text="{Binding HistoryHint}" TextWrapping="Wrap" />
+    <TextBlock Classes="hint" Text="{x:Static res:SettingsStrings.HistoryLocalNote}" TextWrapping="Wrap" />
+    <Button Content="{x:Static res:SettingsStrings.OpenHistory}"
+            Command="{Binding OpenHistoryCommand}"
+            Margin="0,4,0,0" />
+  </StackPanel>
+</UserControl>

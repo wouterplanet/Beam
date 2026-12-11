@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Beam.UI.ViewModels"
+             xmlns:res="using:Beam.UI.Resources"
+             x:Class="Beam.UI.Views.SettingsGeneralView"
+             x:DataType="vm:SettingsGeneralViewModel">
+  <StackPanel Spacing="6">
+    <TextBlock Classes="sectionHeader" Text="{x:Static res:SettingsStrings.AppearanceHeader}" />
+    <TextBlock Text="{x:Static res:SettingsStrings.ThemeLabel}" />
+    <ComboBox ItemsSource="{Binding Themes}"
+              SelectedItem="{Binding SelectedTheme}"
+              MinWidth="240"
+              AutomationProperties.Name="{x:Static res:SettingsStrings.ThemeLabel}" />
+
+    <TextBlock Classes="sectionHeader" Text="{x:Static res:SettingsStrings.CaptureHeader}" />
+    <TextBlock Text="{x:Static res:SettingsStrings.DefaultCaptureModeLabel}" />
+    <ComboBox ItemsSource="{Binding CaptureModes}"
+              SelectedItem="{Binding SelectedCaptureMode}"
+              MinWidth="240"
+              AutomationProperties.Name="{x:Static res:SettingsStrings.DefaultCaptureModeLabel}" />
+    <TextBlock Classes="hint" Text="{x:Static res:SettingsStrings.DefaultCaptureModeHint}" />
+
+    <TextBlock Classes="sectionHeader" Text="{x:Static res:SettingsStrings.StartupHeader}" />
+    <CheckBox IsChecked="{Binding StartWithWindows}" Content="{x:Static res:SettingsStrings.StartWithWindowsLabel}" />
+    <CheckBox IsChecked="{Binding DesktopShortcut}" Content="{x:Static res:SettingsStrings.DesktopShortcutLabel}" />
+    <TextBlock Classes="hint" Text="{x:Static res:SettingsStrings.DesktopShortcutHint}" />
+    <TextBlock Classes="error" Text="{Binding ShortcutError}" IsVisible="{Binding HasShortcutError}" />
+
+    <TextBlock Classes="sectionHeader" Text="{x:Static res:SettingsStrings.NotificationsHeader}" />
+    <CheckBox IsChecked="{Binding ShowNotifications}" Content="{x:Static res:SettingsStrings.ShowNotificationsLabel}" />
+    <TextBlock Classes="hint" Text="{x:Static res:SettingsStrings.ShowNotificationsHint}" />
+    <CheckBox IsChecked="{Binding CheckForUpdates}" Content="{x:Static res:SettingsStrings.CheckForUpdatesLabel}" />
+    <TextBlock Classes="hint" Text="{x:Static res:SettingsStrings.CheckForUpdatesHint}" />
+
+    <TextBlock Classes="sectionHeader" Text="{x:Static res:SettingsStrings.AboutHeader}" />
+    <StackPanel Orientation="Horizontal" Spacing="12">
+      <TextBlock Text="{Binding VersionText}" VerticalAlignment="Center" />
+      <Button Content="{x:Static res:Strings.TrayAbout}" Command="{Binding ShowAboutCommand}" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

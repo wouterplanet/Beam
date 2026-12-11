@@ -38,20 +38,20 @@ internal sealed class WindowManager : IWindowManager
 
     public void ShowSettings(SettingsSection section = SettingsSection.General)
     {
-        _settings ??= Track(new SettingsWindow(_services.GetRequiredService<SettingsViewModel>()), () => _settings = null);
+        _settings ??= Track(new SettingsWindow(CreateViewModel<SettingsViewModel>()), () => _settings = null);
         _settings.ShowSection(section);
         Present(_settings);
     }
 
     public void ShowHistory()
     {
-        _history ??= Track(new HistoryWindow(_services.GetRequiredService<HistoryViewModel>()), () => _history = null);
+        _history ??= Track(new HistoryWindow(CreateViewModel<HistoryViewModel>()), () => _history = null);
         Present(_history);
     }
 
     public void ShowAbout()
     {
-        _about ??= Track(new AboutWindow(_services.GetRequiredService<AboutViewModel>()), () => _about = null);
+        _about ??= Track(new AboutWindow(CreateViewModel<AboutViewModel>()), () => _about = null);
         Present(_about);
     }
 
@@ -62,6 +62,11 @@ internal sealed class WindowManager : IWindowManager
             window.Close();
         }
     }
+
+    // Window view models are disposed by Track when their window closes. Resolving disposable transients from the
+    // root provider would keep every instance alive until app shutdown, so they are created outside its tracking.
+    private T CreateViewModel<T>()
+        where T : class => ActivatorUtilities.CreateInstance<T>(_services);
 
     private static T Track<T>(T window, Action onClosed)
         where T : Window

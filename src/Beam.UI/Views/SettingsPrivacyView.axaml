@@ -1,0 +1,35 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Beam.UI.ViewModels"
+             xmlns:res="using:Beam.UI.Resources"
+             x:Class="Beam.UI.Views.SettingsPrivacyView"
+             x:DataType="vm:SettingsPrivacyViewModel">
+  <StackPanel Spacing="6">
+    <Border Background="{DynamicResource BeamCardBackground}" CornerRadius="6" Padding="12,10" Margin="0,4,0,4">
+      <TextBlock Text="{x:Static res:SettingsStrings.NoTelemetryStatement}" TextWrapping="Wrap" />
+    </Border>
+
+    <TextBlock Classes="sectionHeader" Text="{x:Static res:SettingsStrings.CrashReportingHeader}" />
+    <CheckBox IsChecked="{Binding CrashReportingEnabled}" Content="{x:Static res:SettingsStrings.CrashReportingLabel}" />
+    <TextBlock Classes="hint" Text="{x:Static res:SettingsStrings.CrashReportingHint}" TextWrapping="Wrap" />
+
+    <TextBlock Text="{x:Static res:SettingsStrings.CrashEndpointLabel}" Margin="0,6,0,0" />
+    <TextBox Text="{Binding CrashReportEndpoint}"
+             Watermark="https://"
+             IsEnabled="{Binding CrashReportingEnabled}"
+             AutomationProperties.Name="{x:Static res:SettingsStrings.CrashEndpointLabel}" />
+    <TextBlock Classes="error" Text="{Binding EndpointError}" IsVisible="{Binding HasEndpointError}" />
+
+    <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,6,0,0">
+      <TextBlock Text="{Binding PendingReportsText}" VerticalAlignment="Center" />
+      <Button Content="{x:Static res:SettingsStrings.CrashReviewPending}"
+              Command="{Binding ReviewPendingCommand}"
+              ToolTip.Tip="{x:Static res:SettingsStrings.CrashReviewPendingToolTip}" />
+    </StackPanel>
+
+    <TextBlock Classes="sectionHeader" Text="{x:Static res:SettingsStrings.LogsHeader}" />
+    <TextBlock Classes="hint" Text="{x:Static res:SettingsStrings.LogsHint}" TextWrapping="Wrap" />
+    <Button Content="{x:Static res:SettingsStrings.OpenLogsFolder}" Command="{Binding OpenLogsCommand}" />
+    <TextBlock Classes="error" Text="{Binding ActionError}" IsVisible="{Binding HasActionError}" />
+  </StackPanel>
+</UserControl>
