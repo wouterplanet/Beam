@@ -24,7 +24,9 @@
       <Button Content="{x:Static res:Strings.UpdateCheckNow}" Command="{Binding CheckForUpdatesCommand}" />
       <Button Content="{x:Static res:Strings.UpdateOpenReleases}" Command="{Binding OpenReleasesCommand}" IsVisible="{Binding HasUpdate}" />
     </StackPanel>
-    <Expander Header="{x:Static res:Strings.AboutThirdPartyNotices}" HorizontalAlignment="Stretch">
+    <Expander Header="{x:Static res:Strings.AboutThirdPartyNotices}"
+              AutomationProperties.Name="{x:Static res:Strings.AboutThirdPartyNotices}"
+              HorizontalAlignment="Stretch">
       <ScrollViewer MaxHeight="220">
         <SelectableTextBlock Text="{Binding ThirdPartyNotices}" TextWrapping="Wrap" FontSize="12" />
       </ScrollViewer>
