@@ -46,7 +46,7 @@ Beam is self-contained, so it does not need a separate .NET installation. Each v
 | `Beam-<version>-x64-setup.exe` / `Beam-<version>-arm64-setup.exe` | Per-user installer, no administrator rights needed. Adds a Start menu entry and an optional "Beam Capture" desktop shortcut. Uninstall removes Beam-managed settings, history and logs. It never removes files you exported elsewhere or objects you uploaded. |
 | winget | The manifest templates are in [packaging/winget](packaging/winget). They will be submitted once a release is published. |
 
-Releases are prepared as drafts by CI and published manually. Build instructions are in [docs/distribution.md](docs/distribution.md).
+PRs update a draft release. Merging into `main` runs the separate Release workflow, which builds and publishes versioned x64/ARM64 installer EXEs and portable ZIPs after verification. CI only builds and tests; it does not package or upload executables. Details are in [docs/distribution.md](docs/distribution.md).
 
 To let Beam own the **Print Screen** key, turn off *Settings → Accessibility → Keyboard → Use the Print screen key to open screen capture* in Windows. If the key is taken, Beam explains the conflict, and you can pick another shortcut in Beam Settings.
 

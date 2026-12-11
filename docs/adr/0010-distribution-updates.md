@@ -4,6 +4,8 @@
 - Date: 2026-12-11
 - Scope: Build artifacts, installer, Winget, CI/CD, SemVer, release notes, update checks, signing and license
 
+Release automation/version-source decisions below are superseded by [ADR 0012](0012-merge-release-automation.md): PR drafting, build/test-only CI, and merge-triggered publication are now authorized.
+
 ## Context
 
 DST-01..DST-05 and BUILD-ALL.md "Release boundaries": self-contained x64 and ARM64 EXE, ZIP, installer, Winget

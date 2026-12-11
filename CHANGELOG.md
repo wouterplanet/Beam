@@ -42,7 +42,7 @@ First complete implementation of milestones M1–M6. Nothing has been published 
   - winget manifest templates.
 - **Engineering**
   - CI on x64 and ARM64 runners, CodeQL, vulnerable-package and dependency review, and Release Drafter.
-  - Draft-only release workflow.
+  - PR release drafting and automatic versioned x64/ARM64 release publication on merge to `main`, separate from build/test-only CI.
   - Benchmarks and ADRs 0001–0011.
 
 ### Fixed

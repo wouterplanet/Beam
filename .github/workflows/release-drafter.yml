@@ -1,10 +1,10 @@
 name: Release Drafter
 
 on:
-  push:
+  # Only trusted, pinned actions run here; never check out or execute PR code.
+  pull_request_target:
     branches: [main]
-  pull_request:
-    types: [opened, reopened, synchronize, edited]
+    types: [opened, reopened, synchronize, edited, labeled, unlabeled]
 
 permissions:
   contents: read
@@ -12,29 +12,27 @@ permissions:
 jobs:
   update-draft:
     name: Update draft release
-    if: github.event_name == 'push'
+    needs: autolabel
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:
-      group: release-drafter-main
+      group: beam-release
       cancel-in-progress: false
+      queue: max
     permissions:
       contents: write
       pull-requests: read
     steps:
       # Loads .github/release-drafter.yml through the API; no checkout needed.
-      # Creates or updates a DRAFT only; a maintainer publishes releases manually.
       - name: Draft next release
         uses: release-drafter/release-drafter@d1a19e60e81a7e650d00a7de9277f87e439117ea # v7.11.0
         with:
           config-name: release-drafter.yml
+          commitish: main
+          publish: false
 
   autolabel:
     name: Label pull request
-    # Fork pull requests get a read-only token; skip them instead of failing.
-    if: >-
-      github.event_name == 'pull_request' &&
-      github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

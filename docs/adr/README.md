@@ -13,6 +13,7 @@
 | [0009](0009-shell-integration.md) | Notifications, sharing and shell integration | Accepted |
 | [0010](0010-distribution-updates.md) | Distribution, versioning and update notifications | Accepted |
 | [0011](0011-privacy-crash-reporting.md) | Privacy, logging and crash reporting | Accepted |
+| [0012](0012-merge-release-automation.md) | PR drafts and merge-triggered releases | Accepted |
 
 Defaults authorized by BUILD-ALL.md are recorded here as decisions, not as historical user confirmations.
 New records use the next free number and the same structure: Status, Date, Scope, Context, Decision, Consequences.

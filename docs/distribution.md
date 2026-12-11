@@ -1,8 +1,8 @@
 # Beam distribution and release engineering
 
-This guide covers building, packaging, optionally signing and drafting releases of Beam for Windows x64 and ARM64. It applies to the `TEC-*` and `DST-*` requirements in [REQUIREMENTS.md](../REQUIREMENTS.md) and to roadmap milestone M6.
+This guide covers building, packaging, optionally signing and publishing releases of Beam for Windows x64 and ARM64. It applies to the `TEC-*` and `DST-*` requirements in [REQUIREMENTS.md](../REQUIREMENTS.md) and to roadmap milestone M6.
 
-> Nothing in this repository publishes a release, pushes a tag or submits a winget package automatically. Those steps are manual and are done by the maintainer.
+> PRs maintain a draft; merging into `main` automatically builds and publishes a versioned release through the **Release** workflow. **CI** only builds/tests/scans and uploads test results, not EXEs or portable ZIPs. Winget submission remains manual. See [ADR 0012](adr/0012-merge-release-automation.md) for the authorization change.
 
 ## Deliverables per version
 
@@ -166,19 +166,18 @@ Without the secret, the workflow emits a "Code signing skipped" notice and conti
 
 | Workflow | Trigger | Jobs (check names) |
 | --- | --- | --- |
-| [ci.yml](../.github/workflows/ci.yml) | push to `main`, pull requests, manual | `Build and test (x64)`, `Build and test (ARM64)`, `Publish portable (win-x64)`, `Publish portable (win-arm64)`, `Gateway tests (Node 22)`, `Gateway tests (Node 24)`, `Dependency review` (PRs only) |
+| [ci.yml](../.github/workflows/ci.yml) | push to `main`, pull requests, manual | `Build and test (x64)`, `Build and test (ARM64)`, `Gateway tests (Node 22)`, `Gateway tests (Node 24)`, `Dependency review` (PRs only) |
 | [codeql.yml](../.github/workflows/codeql.yml) | push to `main`, pull requests, weekly (Mon 04:27 UTC), manual | `Analyze (csharp)`, `Analyze (javascript-typescript)`, `Analyze (actions)` |
-| [release-drafter.yml](../.github/workflows/release-drafter.yml) | push to `main`; PR opened/reopened/synchronize/edited | `Update draft release`, `Label pull request` |
-| [release.yml](../.github/workflows/release.yml) | push of tag `v*`, manual | `Resolve version`, `Build, test and package (win-x64/win-arm64)`, `Checksums and winget manifests`, `Attach to draft release` |
+| [release-drafter.yml](../.github/workflows/release-drafter.yml) | `pull_request_target` into `main`: opened/reopened/synchronize/edited/labeled/unlabeled | `Label pull request`, then `Update draft release` |
+| [release.yml](../.github/workflows/release.yml) | push to `main` (including merges), manual on `main` | `Draft release`, `Build, test and package (win-x64/win-arm64)`, `Checksums and winget manifests`, `Publish release` |
 
 Details:
 
 - **x64 build and test.** Restores, builds `Beam.slnx` in Release and runs `dotnet test --filter "Category!=Interactive"` with TRX and coverage. The job fails if no TRX file was produced. It uploads the `test-results-x64` artifact, then fails if `tools\Test-VulnerablePackages.ps1` reports any vulnerable package (including transitive ones).
 - **ARM64 jobs** run natively on GitHub's `windows-11-arm` runners.
-- **Publish jobs** run `Publish-Beam.ps1 -VersionSuffix ci.<run>` and upload the portable ZIPs, kept for 7 days.
 - **Gateway jobs** run `npm ci` (or `npm install` when there is no lockfile) and `node --test` in `cloud/worker`.
 - **Dependency review** fails PRs that add dependencies with known vulnerabilities of severity high or above.
-- **Permissions and pinning.** Every workflow defaults to `contents: read`. Write scopes are granted only to the jobs that need them: CodeQL `security-events: write`, Release Drafter, and the draft-release job. Every third-party action is pinned to a full commit SHA with a version comment, and checkouts do not persist credentials. Superseded CI and CodeQL runs are cancelled.
+- **Permissions and pinning.** Every workflow defaults to `contents: read`. Write scopes are granted only to the jobs that need them: CodeQL `security-events: write`, PR labeling/drafting, and release publication. The `pull_request_target` workflow runs only pinned actions using configuration from the trusted base branch; it never checks out or executes PR code, including fork PRs. Every third-party action is pinned to a full commit SHA with a version comment, and checkouts do not persist credentials. Superseded CI and CodeQL runs are cancelled.
 
 [Dependabot](../.github/dependabot.yml) checks NuGet (central package management at the repository root), GitHub Actions and npm (`cloud/worker`) weekly, grouping minor and patch updates. Create the labels `dependencies` and `ci` in the repository so Dependabot can apply them.
 
@@ -189,43 +188,35 @@ Repository files cannot enforce branch protection. In **Settings > Rules > Rules
 - Require a pull request before merging.
 - Require status checks to pass and the branch to be up to date. Required checks:
   - `Build and test (x64)` and `Build and test (ARM64)`
-  - `Publish portable (win-x64)` and `Publish portable (win-arm64)`
   - `Gateway tests (Node 22)` and `Gateway tests (Node 24)`
   - `Dependency review`
   - `Analyze (csharp)`, `Analyze (javascript-typescript)` and `Analyze (actions)`
 - Block force pushes and deletions. Optionally require signed commits and linear history.
 - Under **Code security**, enable Dependabot alerts and security updates, secret scanning and push protection. The dependency-review action requires the dependency graph.
 - Restrict who can create `v*` tags with a tag ruleset.
+- Allow the release workflow's `GITHUB_TOKEN` to create release tags; an incompatible tag ruleset will block publication. Do not require the removed `Publish portable` CI checks.
 
 ## Release process
 
-1. **Release notes.** Release Drafter keeps a draft release named `Beam v<next>` up to date as PRs merge into `main`:
+1. **PR draft.** Release Drafter creates or updates an unpublished draft named `Beam v<next>` on PR events targeting `main`, after autolabeling:
    - It categorises PRs by label: Security, Features, Bug Fixes, Performance, Documentation, Maintenance. The `skip-changelog` label excludes a PR.
    - It resolves the next version from labels: `major` or `breaking` bump the major version; `minor`, `feature` or `enhancement` bump the minor version; anything else bumps the patch version.
    - The autolabeler applies labels from the branch prefix (`feat/`, `fix/`, `perf/`, `docs/`, `chore/`, …), conventional PR titles and changed paths.
    - Its configuration is [.github/release-drafter.yml](../.github/release-drafter.yml).
-2. **Version.** Set `<Version>` in `Directory.Build.props` to the release version through a normal PR.
-3. **Tag.** Push the tag from an up-to-date `main`:
+   - Drafting explicitly targets `main`, not GitHub's temporary PR merge ref. Release Drafter includes **merged** PRs, not unmerged proposals; the merging PR enters the notes when the release workflow refreshes them. Before the first published release there is no comparison baseline, so Release Drafter uses its initial-version/no-changes defaults.
+2. **Merge and version.** A merge (or any direct push) to `main` triggers `release.yml`. Release Drafter updates the draft with `publish: false` for the triggering commit. Release builds use its resolved version in MSBuild and the packaging scripts; no manual tag or `Directory.Build.props` version bump is needed.
+3. **Build and verify.** The release workflow:
+   1. Builds and tests natively on x64 and ARM64 and runs the vulnerability gate.
+   2. Packages both portable ZIPs and installer EXEs, optionally signing them.
+   3. Stages files under one flat artifact root, verifies all four expected files, and generates `SHA256SUMS.txt` and winget manifests.
+   4. Re-verifies the downloaded checksums and uploads only to a draft, never an already-published release.
+4. **Publish.** After the four packages and checksums upload successfully, Release Drafter runs with `publish: true`, the same version/tag and the exact built commit. GitHub publishes the draft as the latest release and creates `v<version>` at that commit. Failed builds or uploads leave the release unpublished.
 
-   ```powershell
-   git tag -a v1.2.3 -m "Beam v1.2.3"
-   git push origin v1.2.3
-   ```
-4. **Build and attach.** `release.yml`:
-   1. Validates that the tag is SemVer (`vX.Y.Z` or `vX.Y.Z-pre`).
-   2. Builds and tests on x64 and ARM64, runs the vulnerability gate, and publishes and packages both architectures, signing if configured.
-   3. Writes `SHA256SUMS.txt` and the winget manifests.
-   4. Re-verifies the checksums.
-   5. Attaches the five files to the draft release for the tag:
-      - If a Release Drafter draft exists, the files are uploaded to it.
-      - Otherwise a new draft is created with generated notes, marked pre-release when the version contains `-`.
-      - If a published release already exists for the tag, the job fails rather than modifying it.
-5. **Review and publish (manual).** Download the assets from the draft, verify the checksums, and smoke-test the installers and portable ZIPs on x64 and ARM64 Windows 11. Make sure the draft's tag is set to `vX.Y.Z`, then select **Publish release**. Automation never publishes.
+PR draft updates and the entire Release workflow share the `beam-release` concurrency group. `queue: max` serializes them without newer PR events replacing a pending release run (up to 100 pending runs).
 
-Manual runs (`workflow_dispatch`):
+**Recovery:** rerun failed jobs before merging further changes. Manual dispatch from `main` starts a new release cycle; other branches/tags are skipped. Do not rerun an already-successful release or manually create its tag. Inspect a failed draft for stale assets before retrying a different version. Never delete or overwrite a published version to retry.
 
-- With a `version` input and without `attach-to-draft`, the workflow builds the artifacts only.
-- To attach to a draft, run it from the tag ref with `attach-to-draft` enabled.
+The configured automation does not waive the outstanding interactive/hardware/license gates in [STATUS.md](../STATUS.md). Repository branch protection must enforce pre-merge checks; no workflow can establish those administrator settings by itself.
 
 Verify the downloads:
 
@@ -282,12 +273,13 @@ The following were run locally on Windows 11 x64:
   - `installer\Beam.iss` compiled for x64 and arm64 with Inno Setup 6.7.1 and 7.1.1.
   - A silent install, upgrade-while-running and uninstall-while-running round trip of the x64 installer verified the installed-mode marker, Run value, Start menu AUMID, desktop task, graceful close and complete uninstall cleanup.
 - **Workflows and configuration:**
-  - `actionlint` (with shellcheck) passes for all workflows.
+  - Release automation follow-up: dedicated release-workflow tests and their CI job were removed at the owner's request. Application build/tests and package integrity checks remain.
+  - `actionlint` 1.7.12 reports only two unsupported `queue` keys. `queue: max` is supported by [GitHub's concurrency documentation](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency); linting with the narrow `-ignore '^unexpected key "queue" for "concurrency" section\.'` exception passes. This is a linter compatibility limitation, not GitHub execution evidence.
   - The Release Drafter and Dependabot configurations validate against their JSON schemas.
   - The winget manifests pass `winget validate`.
 
 Not yet verified (blocked locally):
 
-- Real GitHub Actions runs, including ARM64 runners and the draft-release upload.
+- Real GitHub Actions runs of the updated PR-draft/merge-publication path, including ARM64 runners and release uploads. The local `gh` identity has read-only repository access; no release was published during validation.
 - Signing with a real certificate.
 - Running on ARM64 hardware.
