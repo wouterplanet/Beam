@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Beam.UI.ViewModels"
              xmlns:res="using:Beam.UI.Resources"
+             xmlns:views="using:Beam.UI.Views"
              x:Class="Beam.UI.Views.SettingsCloudView"
              x:DataType="vm:SettingsCloudViewModel">
   <StackPanel Spacing="6">
@@ -38,10 +39,8 @@
 
       <TextBlock Text="{x:Static res:SettingsStrings.CloudR2SecretAccessKey}" />
       <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
-        <TextBox Grid.Column="0"
+        <views:SettingsSecretTextBox Grid.Column="0"
                  Text="{Binding R2SecretInput}"
-                 PasswordChar="●"
-                 RevealPassword="False"
                  Watermark="{Binding R2SecretStateText}"
                  AutomationProperties.Name="{x:Static res:SettingsStrings.CloudR2SecretAccessKey}" />
         <Button Grid.Column="1"
@@ -88,10 +87,8 @@
 
       <TextBlock Text="{x:Static res:SettingsStrings.CloudGatewayApiKey}" />
       <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
-        <TextBox Grid.Column="0"
+        <views:SettingsSecretTextBox Grid.Column="0"
                  Text="{Binding GatewayKeyInput}"
-                 PasswordChar="●"
-                 RevealPassword="False"
                  Watermark="{Binding GatewayKeyStateText}"
                  AutomationProperties.Name="{x:Static res:SettingsStrings.CloudGatewayApiKey}" />
         <Button Grid.Column="1"

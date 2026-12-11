@@ -159,6 +159,30 @@ public class SettingsValidatorTests
     }
 
     [Theory]
+    [InlineData(@"C:\bad<>|name")]
+    [InlineData(@"C:\Pictures\what?")]
+    [InlineData(@"C:\Pictures\*")]
+    [InlineData(@"C:\Pictures\say ""hi""")]
+    [InlineData(@"C:\Pictures\stream:name")]
+    [InlineData("C:\\Pictures\\tab\there")]
+    [InlineData(@"\\server\share\bad|name")]
+    public void SaveFolder_WithCharactersWindowsRejects_IsInvalid(string folder)
+    {
+        var result = SettingsValidator.Validate(new BeamSettings { SaveFolder = folder });
+
+        Assert.Equal(new SettingsError(SettingsValidator.SaveFolderInvalidCharacters, folder), Assert.Single(result.Errors));
+    }
+
+    [Theory]
+    [InlineData(@"\\server\share\Beam shots")]
+    [InlineData(@"\\?\C:\Users\you\Pictures\Beam")]
+    [InlineData(@"D:\Screens (2026) & more\#1")]
+    public void SaveFolder_RootsAndUnusualButValidNames_AreAccepted(string folder)
+    {
+        Assert.True(SettingsValidator.Validate(new BeamSettings { SaveFolder = folder }).IsValid);
+    }
+
+    [Theory]
     [InlineData("red")]
     [InlineData("#GG0000")]
     [InlineData("")]

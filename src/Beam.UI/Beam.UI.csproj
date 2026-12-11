@@ -54,6 +54,9 @@
   <ItemGroup>
     <None Include="..\..\THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\licenses\*.txt" Link="licenses\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Embedded too, so the standalone single-file EXE can show the notices without the files beside it. -->
+    <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES.md" LogicalName="Beam.Notices.THIRD-PARTY-NOTICES.md" />
+    <EmbeddedResource Include="..\..\licenses\*.txt" LogicalName="Beam.Notices.licenses.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

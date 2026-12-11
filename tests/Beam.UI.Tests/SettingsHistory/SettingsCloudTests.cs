@@ -166,7 +166,13 @@ public sealed class SettingsCloudTests
 
         Assert.True(vm.Cloud.IsConfigured);
         Assert.True(vm.Cloud.TestConnectionCommand.CanExecute(null));
+        Assert.Equal(SettingsStrings.CloudStatusGateway, vm.Cloud.StatusText);
+
+        provider.LinkPolicy = new CloudLinkPolicy(CloudLinkKind.Presigned, TimeSpan.FromDays(3), ServerRateLimited: false);
+        vm.Cloud.GatewayUrl = "https://gateway2.example.com";
+
         Assert.Equal(UploadConfirmViewModel.DescribePolicy(provider.LinkPolicy), vm.Cloud.StatusText);
+        Assert.Contains("3", vm.Cloud.StatusText, StringComparison.Ordinal);
     }
 
     [AvaloniaFact]

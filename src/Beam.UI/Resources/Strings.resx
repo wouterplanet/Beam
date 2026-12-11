@@ -116,6 +116,7 @@
   <data name="UploadErrorUnknown" xml:space="preserve"><value>The upload failed.</value></data>
   <data name="UploadPolicyClientThrottle" xml:space="preserve"><value>Beam limits how often you can upload.</value></data>
   <data name="UploadPolicyGateway" xml:space="preserve"><value>The link expires after {0} day(s) and is rate limited by your upload gateway.</value></data>
+  <data name="UploadPolicyGatewayManaged" xml:space="preserve"><value>Your upload gateway decides how long the link lasts and rate limits uploads.</value></data>
   <data name="UploadPolicyLifecycle" xml:space="preserve"><value>The link is public and is deleted by your bucket lifecycle rule after {0} day(s).</value></data>
   <data name="UploadPolicyNoExpiry" xml:space="preserve"><value>The link is public and does not expire.</value></data>
   <data name="UploadPolicyPresigned" xml:space="preserve"><value>The link is private and expires after {0} day(s).</value></data>

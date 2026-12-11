@@ -1,5 +1,6 @@
 <Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:res="using:Beam.UI.Resources">
 
   <!-- Rounded toolbar surfaces from the approved capture reference (UX-01). -->
   <Style Selector="Border.toolbar">
@@ -115,5 +116,20 @@
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource BeamAccentForeground}" />
     <Setter Property="TextBlock.TextDecorations" Value="Underline" />
+  </Style>
+
+  <!-- Accessible names for template parts (UX-04): the edit box and slider thumb take the name of their control,
+       the icon-only spinner buttons get a spoken name instead of their icon type. -->
+  <Style Selector="NumericUpDown /template/ TextBox#PART_TextBox">
+    <Setter Property="AutomationProperties.Name" Value="{TemplateBinding AutomationProperties.Name}" />
+  </Style>
+  <Style Selector="ButtonSpinner /template/ RepeatButton#PART_IncreaseButton">
+    <Setter Property="AutomationProperties.Name" Value="{x:Static res:SettingsStrings.NumberIncrease}" />
+  </Style>
+  <Style Selector="ButtonSpinner /template/ RepeatButton#PART_DecreaseButton">
+    <Setter Property="AutomationProperties.Name" Value="{x:Static res:SettingsStrings.NumberDecrease}" />
+  </Style>
+  <Style Selector="Slider /template/ Thumb">
+    <Setter Property="AutomationProperties.Name" Value="{TemplateBinding AutomationProperties.Name}" />
   </Style>
 </Styles>

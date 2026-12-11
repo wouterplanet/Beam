@@ -35,6 +35,7 @@
   <data name="CloudR2PublicBaseUrl" xml:space="preserve"><value>Public base URL (optional)</value></data>
   <data name="CloudR2PublicBaseUrlHint" xml:space="preserve"><value>Set this when the bucket is published through a custom domain or r2.dev URL; links then do not expire. Leave it empty to share expiring presigned links.</value></data>
   <data name="CloudR2SecretAccessKey" xml:space="preserve"><value>Secret access key</value></data>
+  <data name="CloudStatusGateway" xml:space="preserve"><value>Links and retention follow your upload gateway's policy, which also rate limits uploads.</value></data>
   <data name="CloudStatusHeader" xml:space="preserve"><value>Status</value></data>
   <data name="CloudStatusIncomplete" xml:space="preserve"><value>Not ready yet. Still needed: {0}.</value></data>
   <data name="CloudStatusOff" xml:space="preserve"><value>Cloud sharing is off. Screenshots stay on this PC.</value></data>
@@ -57,10 +58,12 @@
   <data name="DefaultCaptureModeLabel" xml:space="preserve"><value>Default capture mode</value></data>
   <data name="DesktopShortcutHint" xml:space="preserve"><value>Opening the shortcut starts a region capture right away.</value></data>
   <data name="DesktopShortcutLabel" xml:space="preserve"><value>Show a capture shortcut on the desktop</value></data>
+  <data name="ErrorHistoryLimitRange" xml:space="preserve"><value>Enter a whole number from {0} to {1}. Beam keeps the last valid limit until then.</value></data>
   <data name="ErrorHotkeyDuplicate" xml:space="preserve"><value>This shortcut is already used by another Beam action.</value></data>
   <data name="ErrorHotkeyInvalid" xml:space="preserve"><value>This shortcut is not valid.</value></data>
   <data name="ErrorOtherSettingInvalid" xml:space="preserve"><value>This change was not saved because another setting needs attention: {0}</value></data>
   <data name="ErrorSaveFolderInvalid" xml:space="preserve"><value>Enter a full folder path, for example C:\Users\you\Pictures\Beam.</value></data>
+  <data name="ErrorSaveFolderInvalidCharacters" xml:space="preserve"><value>Folder names can't contain any of these characters: &lt; &gt; : " | ? *</value></data>
   <data name="ErrorUnknown" xml:space="preserve"><value>This value is not valid.</value></data>
   <data name="ErrorUrlNotHttps" xml:space="preserve"><value>Enter a complete https:// address.</value></data>
   <data name="ErrorWatermarkColorInvalid" xml:space="preserve"><value>Enter a color as #RRGGBB or #AARRGGBB.</value></data>
@@ -79,6 +82,9 @@
   <data name="HotkeyRecordName" xml:space="preserve"><value>Change the shortcut for {0}</value></data>
   <data name="HotkeyRecordToolTip" xml:space="preserve"><value>Record a new shortcut</value></data>
   <data name="HotkeyRecordingHint" xml:space="preserve"><value>Press the keys now. Esc cancels, Backspace removes the shortcut.</value></data>
+  <data name="HotkeyRetry" xml:space="preserve"><value>Try again</value></data>
+  <data name="HotkeyRetryName" xml:space="preserve"><value>Try the shortcut for {0} again</value></data>
+  <data name="HotkeyRetryToolTip" xml:space="preserve"><value>Check again whether the other app has released this shortcut</value></data>
   <data name="HotkeyStatusActive" xml:space="preserve"><value>Active</value></data>
   <data name="HotkeyStatusInvalid" xml:space="preserve"><value>Not a valid shortcut</value></data>
   <data name="HotkeyStatusNotRegistered" xml:space="preserve"><value>Not active yet</value></data>
@@ -89,8 +95,10 @@
   <data name="LogsHeader" xml:space="preserve"><value>Logs</value></data>
   <data name="LogsHint" xml:space="preserve"><value>Local log files help diagnose problems. They stay on this PC and never contain screenshots or secrets.</value></data>
   <data name="NavigationName" xml:space="preserve"><value>Settings sections</value></data>
-  <data name="NoTelemetryStatement" xml:space="preserve"><value>Beam does not collect telemetry or usage data. Nothing leaves this PC unless you upload a screenshot or choose to send a crash report.</value></data>
+  <data name="NoTelemetryStatement" xml:space="preserve"><value>Beam does not collect telemetry or usage data. Nothing leaves this PC unless you upload a screenshot or choose to send a crash report. The only exception is the automatic update check, which asks GitHub for the latest version; you can turn it off under General.</value></data>
   <data name="NotificationsHeader" xml:space="preserve"><value>Notifications and updates</value></data>
+  <data name="NumberDecrease" xml:space="preserve"><value>Decrease</value></data>
+  <data name="NumberIncrease" xml:space="preserve"><value>Increase</value></data>
   <data name="OpenFolder" xml:space="preserve"><value>Open folder</value></data>
   <data name="OpenFolderFailed" xml:space="preserve"><value>The folder could not be opened.</value></data>
   <data name="OpenFolderToolTip" xml:space="preserve"><value>Open the folder in File Explorer</value></data>
@@ -142,6 +150,7 @@
   <data name="WatermarkPreviewHeader" xml:space="preserve"><value>Preview</value></data>
   <data name="WatermarkPreviewHint" xml:space="preserve"><value>The preview shows a 800 × 450 screenshot; on a real capture the text keeps its size in pixels.</value></data>
   <data name="WatermarkPreviewPlaceholder" xml:space="preserve"><value>Your watermark text</value></data>
+  <data name="WatermarkSwatchesName" xml:space="preserve"><value>Preset colors</value></data>
   <data name="WatermarkTextLabel" xml:space="preserve"><value>Text</value></data>
   <data name="WatermarkTextPlaceholder" xml:space="preserve"><value>For example © Your Name</value></data>
   <data name="WindowTitle" xml:space="preserve"><value>Beam Settings</value></data>

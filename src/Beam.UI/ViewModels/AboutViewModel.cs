@@ -78,16 +78,36 @@ internal sealed partial class AboutViewModel : ObservableObject
         };
     }
 
-    private static string LoadNotices()
+    internal static string LoadNotices()
     {
-        try
-        {
-            var path = Path.Combine(AppContext.BaseDirectory, "THIRD-PARTY-NOTICES.md");
-            return File.Exists(path) ? File.ReadAllText(path) : Strings.NoticesMissing;
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        const string prefix = "Beam.Notices.";
+        const string licensePrefix = prefix + "licenses.";
+        var assembly = typeof(AboutViewModel).Assembly;
+        var notices = ReadResource(assembly, prefix + "THIRD-PARTY-NOTICES.md");
+        if (notices is null)
         {
             return Strings.NoticesMissing;
         }
+
+        var text = new System.Text.StringBuilder(notices);
+        foreach (var name in assembly.GetManifestResourceNames().Where(n => n.StartsWith(licensePrefix, StringComparison.Ordinal)).Order(StringComparer.Ordinal))
+        {
+            text.AppendLine().AppendLine().Append("## ").AppendLine(name[licensePrefix.Length..]).AppendLine();
+            text.Append(ReadResource(assembly, name));
+        }
+
+        return text.ToString();
+    }
+
+    private static string? ReadResource(System.Reflection.Assembly assembly, string name)
+    {
+        using var stream = assembly.GetManifestResourceStream(name);
+        if (stream is null)
+        {
+            return null;
+        }
+
+        using var reader = new StreamReader(stream);
+        return reader.ReadToEnd();
     }
 }

@@ -55,6 +55,18 @@ internal sealed class HotkeyManager : IDisposable
 
     public HotkeyRegistrationStatus Probe(HotkeyGesture gesture) => _hotkeys.Probe(gesture);
 
+    /// <summary>
+    /// Register again when a shortcut was unavailable because another app held it, so it becomes active once that
+    /// app has released it.
+    /// </summary>
+    public void RetryUnavailable()
+    {
+        if (!_suspended && _results.Any(r => r.Status == HotkeyRegistrationStatus.Conflict))
+        {
+            Register(notify: false);
+        }
+    }
+
     public static string? GuidanceFor(HotkeyRegistrationResult result) => result.Status switch
     {
         HotkeyRegistrationStatus.Conflict when result.Gesture.VirtualKey == HotkeyGesture.VkPrintScreen && result.Gesture.Modifiers == HotkeyModifiers.None

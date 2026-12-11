@@ -27,15 +27,17 @@
 
     <TextBlock Classes="sectionHeader" Text="{x:Static res:SettingsStrings.HistoryHeader}" />
     <TextBlock Text="{x:Static res:SettingsStrings.HistoryMaxCountLabel}" />
-    <NumericUpDown Value="{Binding HistoryMaxCount}"
+    <NumericUpDown x:Name="HistoryLimit"
+                   Value="{Binding HistoryMaxCount}"
                    Minimum="{Binding MinHistoryCount}"
                    Maximum="{Binding MaxHistoryCount}"
                    Increment="10"
                    FormatString="0"
-                   ClipValueToMinMax="True"
+                   ClipValueToMinMax="False"
                    Width="180"
                    HorizontalAlignment="Left"
                    AutomationProperties.Name="{x:Static res:SettingsStrings.HistoryMaxCountLabel}" />
+    <TextBlock Classes="error" Text="{Binding HistoryMaxCountError}" IsVisible="{Binding HasHistoryMaxCountError}" TextWrapping="Wrap" />
     <TextBlock Classes="hint" Text="{Binding HistoryHint}" TextWrapping="Wrap" />
     <TextBlock Classes="hint" Text="{x:Static res:SettingsStrings.HistoryLocalNote}" TextWrapping="Wrap" />
     <Button Content="{x:Static res:SettingsStrings.OpenHistory}"

@@ -1,7 +1,8 @@
 # Third-party notices
 
 Beam by Wouter Planet includes or depends on the following third-party components. Each component remains under its
-own license. Full license texts that are not reproduced below are shipped in the `licenses` folder next to `Beam.exe`.
+own license. Full license texts that are not reproduced below are shipped in the `licenses` folder next to `Beam.exe`
+and are also shown under "Third-party notices" in Beam's About window.
 
 | Component | Version | License | Copyright |
 |---|---|---|---|

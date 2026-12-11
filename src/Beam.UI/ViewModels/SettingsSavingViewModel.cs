@@ -16,6 +16,7 @@ internal sealed partial class SettingsSavingViewModel : SettingsSectionViewModel
     private readonly IAppPaths _paths;
     private readonly IWindowManager _windows;
     private readonly ILogger _logger;
+    private bool _restoringHistoryMaxCount;
 
     public SettingsSavingViewModel(SettingsContext context, IFileLauncher files, IAppPaths paths, IWindowManager windows, ILogger logger)
         : base(context, SettingsStrings.SectionSaving)
@@ -52,6 +53,13 @@ internal sealed partial class SettingsSavingViewModel : SettingsSectionViewModel
     [ObservableProperty]
     public partial decimal? HistoryMaxCount { get; set; }
 
+    /// <summary>Shown while the history limit box holds an empty, non-numeric or out-of-range value.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasHistoryMaxCountError))]
+    public partial string? HistoryMaxCountError { get; set; }
+
+    public bool HasHistoryMaxCountError => !string.IsNullOrEmpty(HistoryMaxCountError);
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasActionError))]
     public partial string? ActionError { get; set; }
@@ -68,9 +76,38 @@ internal sealed partial class SettingsSavingViewModel : SettingsSectionViewModel
         SaveFolder = path;
     }
 
+    /// <summary>Validate what is being typed in the history limit box; text that is not a valid limit is never applied.</summary>
+    public void ValidateHistoryMaxCountInput(string? text)
+    {
+        var valid = decimal.TryParse(text, NumberStyles.Any, CultureInfo.CurrentCulture, out var count) && IsValidHistoryMaxCount(count);
+        HistoryMaxCountError = valid ? null : HistoryRangeError;
+    }
+
+    /// <summary>Show the limit that is in effect again once editing ends, for example after the box was cleared.</summary>
+    public void CommitHistoryMaxCount()
+    {
+        HistoryMaxCountError = null;
+        if (HistoryMaxCount == Current.HistoryMaxCount)
+        {
+            return;
+        }
+
+        _restoringHistoryMaxCount = true;
+        try
+        {
+            HistoryMaxCount = Current.HistoryMaxCount;
+        }
+        finally
+        {
+            _restoringHistoryMaxCount = false;
+        }
+    }
+
+    public override void OnShown() => CommitHistoryMaxCount();
+
     public override void ShowErrors(IReadOnlyList<SettingsError> errors)
     {
-        SaveFolderError = errors.FirstOrDefault(e => e.Code == SettingsValidator.SaveFolderInvalid) is { } error ? SettingsErrorText.Describe(error) : null;
+        SaveFolderError = errors.FirstOrDefault(IsSaveFolderError) is { } error ? SettingsErrorText.Describe(error) : null;
     }
 
     protected override void OnLoad(BeamSettings settings)
@@ -78,7 +115,20 @@ internal sealed partial class SettingsSavingViewModel : SettingsSectionViewModel
         SaveFolder = settings.SaveFolder;
         SaveFolderError = null;
         HistoryMaxCount = settings.HistoryMaxCount;
+        HistoryMaxCountError = null;
     }
+
+    private static string HistoryRangeError => string.Format(
+        CultureInfo.CurrentCulture,
+        SettingsStrings.ErrorHistoryLimitRange,
+        BeamSettings.MinHistoryMaxCount,
+        BeamSettings.MaxHistoryMaxCount);
+
+    private static bool IsSaveFolderError(SettingsError error) =>
+        error.Code is SettingsValidator.SaveFolderInvalid or SettingsValidator.SaveFolderInvalidCharacters;
+
+    private static bool IsValidHistoryMaxCount(decimal count) =>
+        count == decimal.Truncate(count) && count >= BeamSettings.MinHistoryMaxCount && count <= BeamSettings.MaxHistoryMaxCount;
 
     partial void OnSaveFolderChanged(string value)
     {
@@ -88,19 +138,25 @@ internal sealed partial class SettingsSavingViewModel : SettingsSectionViewModel
         }
 
         var folder = value?.Trim() ?? string.Empty;
-        SaveFolderError = Apply(s => s with { SaveFolder = folder }, e => e.Code == SettingsValidator.SaveFolderInvalid);
+        SaveFolderError = Apply(s => s with { SaveFolder = folder }, IsSaveFolderError);
         OnPropertyChanged(nameof(EffectiveSaveFolder));
     }
 
     partial void OnHistoryMaxCountChanged(decimal? value)
     {
-        if (IsLoading || value is not { } count)
+        if (IsLoading || _restoringHistoryMaxCount)
         {
             return;
         }
 
-        var clamped = (int)Math.Clamp(Math.Round(count), BeamSettings.MinHistoryMaxCount, BeamSettings.MaxHistoryMaxCount);
-        ApplyOrRevert(s => s with { HistoryMaxCount = clamped });
+        if (value is not { } count || !IsValidHistoryMaxCount(count))
+        {
+            HistoryMaxCountError = HistoryRangeError;
+            return;
+        }
+
+        HistoryMaxCountError = null;
+        ApplyOrRevert(s => s with { HistoryMaxCount = (int)count });
     }
 
     [RelayCommand]

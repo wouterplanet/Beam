@@ -109,6 +109,11 @@ internal abstract partial class SettingsSectionViewModel : ObservableObject
     {
     }
 
+    /// <summary>Called when the page is selected, to refresh state that may be stale since it was last shown.</summary>
+    public virtual void OnShown()
+    {
+    }
+
     protected abstract void OnLoad(BeamSettings settings);
 
     /// <summary>
@@ -169,6 +174,7 @@ internal static class SettingsErrorText
         SettingsValidator.HotkeyDuplicate => SettingsStrings.ErrorHotkeyDuplicate,
         SettingsValidator.UrlNotHttps => SettingsStrings.ErrorUrlNotHttps,
         SettingsValidator.SaveFolderInvalid => SettingsStrings.ErrorSaveFolderInvalid,
+        SettingsValidator.SaveFolderInvalidCharacters => SettingsStrings.ErrorSaveFolderInvalidCharacters,
         SettingsValidator.WatermarkColorInvalid => SettingsStrings.ErrorWatermarkColorInvalid,
         _ => SettingsStrings.ErrorUnknown,
     };

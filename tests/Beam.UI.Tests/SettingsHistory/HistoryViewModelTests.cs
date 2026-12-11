@@ -144,9 +144,11 @@ public sealed class HistoryViewModelTests
     {
         await using var host = new HistoryTestHost();
         host.Seed("a", minutesAgo: 1);
-        host.Seed("missing", minutesAgo: 2, writeFile: false);
-        var vm = host.CreateViewModel();
+        var missing = host.Seed("missing", minutesAgo: 2);
+        var logger = new SettingsRecordingLogger<HistoryViewModel>();
+        var vm = host.CreateViewModel(logger);
         await vm.LoadAsync();
+        File.Delete(host.Store.GetImagePath(missing));
 
         host.Clipboard.Unavailable = true;
         await vm.Items[0].CopyImageCommand.ExecuteAsync(null);
@@ -156,8 +158,58 @@ public sealed class HistoryViewModelTests
         host.Clipboard.Unavailable = false;
         await vm.Items[1].CopyImageCommand.ExecuteAsync(null);
         Assert.Equal(HistoryStrings.ErrorFileMissing, vm.Items[1].ErrorText);
+        Assert.Equal(HistoryStrings.StatusFileMissing, vm.StatusMessage);
+        Assert.Contains(logger.Lines, l => l.Contains("missing", StringComparison.Ordinal) && l.Contains("no longer exists", StringComparison.Ordinal));
         Assert.False(vm.Items[1].IsBusy);
         Assert.Null(host.Clipboard.Image);
+    }
+
+    [AvaloniaFact]
+    public async Task Refresh_drops_entries_whose_file_was_deleted_outside_Beam()
+    {
+        await using var host = new HistoryTestHost();
+        host.Seed("a", minutesAgo: 1);
+        var gone = host.Seed("gone", minutesAgo: 2);
+        host.Seed("never-written", minutesAgo: 3, writeFile: false);
+        var vm = host.CreateViewModel();
+        await vm.LoadAsync();
+        Assert.Equal(new[] { "a", "gone" }, vm.Items.Select(i => i.Id));
+
+        File.Delete(host.Store.GetImagePath(gone));
+        await vm.RefreshCommand.ExecuteAsync(null);
+
+        Assert.Equal("a", Assert.Single(vm.Items).Id);
+        Assert.Equal(string.Format(CultureInfo.CurrentCulture, HistoryStrings.CountFormat, 1), vm.CountText);
+        Assert.Empty(host.Store.Removed);
+    }
+
+    [AvaloniaFact]
+    public async Task Actions_on_an_entry_whose_file_vanished_explain_why_they_failed()
+    {
+        await using var host = new HistoryTestHost();
+        host.CloudFactory.Provider = new SettingsFakeCloudProvider();
+        var entry = host.Seed("a", minutesAgo: 1);
+        var logger = new SettingsRecordingLogger<HistoryViewModel>();
+        var vm = host.CreateViewModel(logger);
+        await vm.LoadAsync();
+        var item = vm.Items[0];
+        File.Delete(host.Store.GetImagePath(entry));
+
+        await item.ReEditCommand.ExecuteAsync(null);
+        Assert.Empty(host.Launcher.ReEdited);
+        Assert.Equal(HistoryStrings.StatusFileMissing, vm.StatusMessage);
+        Assert.Equal(HistoryStrings.ErrorFileMissing, item.ErrorText);
+
+        vm.StatusMessage = null;
+        await item.UploadOrCopyLinkCommand.ExecuteAsync(null);
+        Assert.Equal(0, host.Dialogs.UploadDialogs);
+        Assert.Equal(HistoryStrings.StatusFileMissing, vm.StatusMessage);
+
+        vm.StatusMessage = null;
+        await item.OpenLocationCommand.ExecuteAsync(null);
+        Assert.Empty(host.Files.Selected);
+        Assert.Equal(HistoryStrings.StatusFileMissing, vm.StatusMessage);
+        Assert.Equal(3, logger.Lines.Count(l => l.Contains("no longer exists", StringComparison.Ordinal)));
     }
 
     [AvaloniaFact]
@@ -168,9 +220,10 @@ public sealed class HistoryViewModelTests
         await File.WriteAllBytesAsync(savedFile, HistoryTestImages.CreatePng(2, 2));
         host.Seed("saved", minutesAgo: 1, savedPath: savedFile);
         var moved = host.Seed("moved", minutesAgo: 2, savedPath: Path.Combine(host.Directory, "gone.png"));
-        host.Seed("missing", minutesAgo: 3, writeFile: false);
+        var missing = host.Seed("missing", minutesAgo: 3);
         var vm = host.CreateViewModel();
         await vm.LoadAsync();
+        File.Delete(host.Store.GetImagePath(missing));
 
         Assert.True(vm.Items[0].IsSaved);
         await vm.Items[0].OpenLocationCommand.ExecuteAsync(null);

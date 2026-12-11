@@ -31,6 +31,7 @@ internal sealed partial class SettingsHotkeyRowViewModel : ObservableObject
         _owner = owner;
         RecordName = string.Format(CultureInfo.CurrentCulture, SettingsStrings.HotkeyRecordName, label);
         ClearName = string.Format(CultureInfo.CurrentCulture, SettingsStrings.HotkeyClearName, label);
+        RetryName = string.Format(CultureInfo.CurrentCulture, SettingsStrings.HotkeyRetryName, label);
     }
 
     public HotkeyAction Action { get; }
@@ -41,6 +42,8 @@ internal sealed partial class SettingsHotkeyRowViewModel : ObservableObject
 
     public string ClearName { get; }
 
+    public string RetryName { get; }
+
     /// <summary>The stored gesture text, or null when no shortcut is assigned.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(DisplayText))]
@@ -48,7 +51,8 @@ internal sealed partial class SettingsHotkeyRowViewModel : ObservableObject
     public partial string? Gesture { get; set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(DisplayText), nameof(RecordButtonText), nameof(HasStatus), nameof(IsActive), nameof(HasProblem))]
+    [NotifyPropertyChangedFor(nameof(DisplayText), nameof(RecordButtonText), nameof(HasStatus), nameof(IsActive), nameof(HasProblem), nameof(CanRetry))]
+    [NotifyCanExecuteChangedFor(nameof(RetryCommand))]
     public partial bool IsRecording { get; set; }
 
     /// <summary>Modifiers held so far while recording, e.g. "Ctrl+Shift+…".</summary>
@@ -57,11 +61,13 @@ internal sealed partial class SettingsHotkeyRowViewModel : ObservableObject
     public partial string? RecordingPreview { get; set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsActive), nameof(HasProblem), nameof(HasStatus))]
+    [NotifyPropertyChangedFor(nameof(IsActive), nameof(HasProblem), nameof(HasStatus), nameof(CanRetry))]
+    [NotifyCanExecuteChangedFor(nameof(RetryCommand))]
     public partial SettingsHotkeyState State { get; set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasStatus))]
+    [NotifyPropertyChangedFor(nameof(HasStatus), nameof(IsActive), nameof(HasProblem), nameof(CanRetry))]
+    [NotifyCanExecuteChangedFor(nameof(RetryCommand))]
     public partial string? StatusText { get; set; }
 
     [ObservableProperty]
@@ -84,6 +90,9 @@ internal sealed partial class SettingsHotkeyRowViewModel : ObservableObject
 
     public bool HasProblem => HasStatus && State is SettingsHotkeyState.Unavailable or SettingsHotkeyState.Invalid or SettingsHotkeyState.Pending;
 
+    /// <summary>Another app held the shortcut; offer to register it again once that app released it.</summary>
+    public bool CanRetry => HasStatus && State == SettingsHotkeyState.Unavailable;
+
     public bool HasGuidance => !string.IsNullOrEmpty(Guidance);
 
     public bool HasError => !string.IsNullOrEmpty(Error);
@@ -93,6 +102,9 @@ internal sealed partial class SettingsHotkeyRowViewModel : ObservableObject
 
     [RelayCommand(CanExecute = nameof(CanClear))]
     private void Clear() => _owner.Clear(this);
+
+    [RelayCommand(CanExecute = nameof(CanRetry))]
+    private void Retry() => _owner.RetryUnavailable();
 
     private bool CanClear() => Gesture is not null || IsRecording;
 }
@@ -156,6 +168,19 @@ internal sealed partial class SettingsHotkeysViewModel : SettingsSectionViewMode
 
     /// <summary>Stop recording without changing the shortcut (Escape, focus loss, window closed).</summary>
     public void CancelRecording() => StopRecording(resume: true);
+
+    /// <summary>Try again to register shortcuts that another app held; the status rows follow the new result.</summary>
+    public void RetryUnavailable()
+    {
+        if (_disposed || _suspended)
+        {
+            return;
+        }
+
+        _hotkeys.RetryUnavailable();
+    }
+
+    public override void OnShown() => RetryUnavailable();
 
     public void Clear(SettingsHotkeyRowViewModel row)
     {

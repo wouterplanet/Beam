@@ -20,7 +20,9 @@
                FontFamily="Consolas, Cascadia Mono, monospace"
                Watermark="#RRGGBB"
                AutomationProperties.Name="{x:Static res:SettingsStrings.WatermarkColorLabel}" />
-      <ItemsControl ItemsSource="{Binding Swatches}" VerticalAlignment="Center">
+      <ItemsControl ItemsSource="{Binding Swatches}"
+                    VerticalAlignment="Center"
+                    AutomationProperties.Name="{x:Static res:SettingsStrings.WatermarkSwatchesName}">
         <ItemsControl.ItemsPanel>
           <ItemsPanelTemplate>
             <StackPanel Orientation="Horizontal" Spacing="4" />

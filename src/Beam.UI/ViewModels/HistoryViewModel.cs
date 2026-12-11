@@ -144,7 +144,7 @@ internal sealed partial class HistoryViewModel : ObservableObject, IHistoryItemH
                 {
                     // The store may read its index synchronously before its first await.
                     var token = _lifetime.Token;
-                    var entries = await Task.Run(() => _store.GetEntriesAsync(token), token);
+                    var entries = await Task.Run(() => LoadExistingEntriesAsync(token), token);
                     if (_disposed)
                     {
                         return;
@@ -221,7 +221,16 @@ internal sealed partial class HistoryViewModel : ObservableObject, IHistoryItemH
         StatusMessage = HistoryStrings.StatusImageCopied;
     });
 
-    public Task ReEditAsync(HistoryItemViewModel item) => RunAsync(item, _ => _launcher.ReEditAsync(item.Entry));
+    public Task ReEditAsync(HistoryItemViewModel item) => RunAsync(item, async token =>
+    {
+        var path = _store.GetImagePath(item.Entry);
+        if (!await Task.Run(() => File.Exists(path), token))
+        {
+            throw new FileNotFoundException(null, path);
+        }
+
+        await _launcher.ReEditAsync(item.Entry);
+    });
 
     public Task OpenLocationAsync(HistoryItemViewModel item) => RunAsync(item, async token =>
     {
@@ -362,6 +371,34 @@ internal sealed partial class HistoryViewModel : ObservableObject, IHistoryItemH
     private HistoryImageRequest CreateRequest(HistoryEntry entry, int maxWidth, int maxHeight) =>
         new(_store.GetImagePath(entry), entry.Width, entry.Height, maxWidth, maxHeight);
 
+    /// <summary>
+    /// Read the entries and leave out those whose image file was removed outside Beam, so Refresh reflects the
+    /// folder; the store drops such entries from its index when Beam next starts.
+    /// </summary>
+    private async Task<IReadOnlyList<HistoryEntry>> LoadExistingEntriesAsync(CancellationToken cancellationToken)
+    {
+        var entries = await _store.GetEntriesAsync(cancellationToken);
+        var existing = entries.Where(ImageExists).ToList();
+        if (existing.Count != entries.Count)
+        {
+            _logger.LogWarning("{Count} history entries are not shown because their image files no longer exist", entries.Count - existing.Count);
+        }
+
+        return existing;
+    }
+
+    private bool ImageExists(HistoryEntry entry)
+    {
+        try
+        {
+            return File.Exists(_store.GetImagePath(entry));
+        }
+        catch (InvalidDataException)
+        {
+            return false;
+        }
+    }
+
     [RelayCommand(CanExecute = nameof(HasIdleSelection))]
     private Task CopySelectedAsync() => SelectedItem is { } item ? CopyImageAsync(item) : Task.CompletedTask;
 
@@ -448,7 +485,9 @@ internal sealed partial class HistoryViewModel : ObservableObject, IHistoryItemH
         }
         catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
         {
+            _logger.LogWarning("The image file of history entry {Id} no longer exists", item.Id);
             item.ErrorText = HistoryStrings.ErrorFileMissing;
+            StatusMessage = HistoryStrings.StatusFileMissing;
         }
         catch (CloudException ex)
         {

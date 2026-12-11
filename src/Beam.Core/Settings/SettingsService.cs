@@ -1,3 +1,4 @@
+using System.Buffers;
 using Beam.Core.Annotations;
 using Microsoft.Extensions.Logging;
 
@@ -16,7 +17,12 @@ public static class SettingsValidator
     public const string HotkeyDuplicate = "HotkeyDuplicate";
     public const string UrlNotHttps = "UrlNotHttps";
     public const string SaveFolderInvalid = "SaveFolderInvalid";
+    public const string SaveFolderInvalidCharacters = "SaveFolderInvalidCharacters";
     public const string WatermarkColorInvalid = "WatermarkColorInvalid";
+
+    // Characters Windows does not allow in folder names. The root is skipped: \\?\C:\ legitimately contains '?' and ':'.
+    private static readonly SearchValues<char> InvalidFolderNameChars = SearchValues.Create(
+        [.. Path.GetInvalidPathChars(), .. Enumerable.Range(0, 32).Select(c => (char)c), '<', '>', ':', '"', '|', '?', '*']);
 
     /// <summary>Clamp numeric ranges and report values that cannot be applied.</summary>
     public static SettingsValidationResult Validate(BeamSettings s)
@@ -57,9 +63,16 @@ public static class SettingsValidator
             }
         }
 
-        if (!string.IsNullOrWhiteSpace(s.SaveFolder) && !Path.IsPathFullyQualified(s.SaveFolder))
+        if (!string.IsNullOrWhiteSpace(s.SaveFolder))
         {
-            errors.Add(new SettingsError(SaveFolderInvalid, s.SaveFolder));
+            if (!Path.IsPathFullyQualified(s.SaveFolder))
+            {
+                errors.Add(new SettingsError(SaveFolderInvalid, s.SaveFolder));
+            }
+            else if (HasInvalidFolderNameChars(s.SaveFolder))
+            {
+                errors.Add(new SettingsError(SaveFolderInvalidCharacters, s.SaveFolder));
+            }
         }
 
         var cloud = s.Cloud with
@@ -85,6 +98,12 @@ public static class SettingsValidator
 
     public static bool IsHttpsUrl(string url) =>
         Uri.TryCreate(url.Trim(), UriKind.Absolute, out var u) && u.Scheme == Uri.UriSchemeHttps && !string.IsNullOrEmpty(u.Host);
+
+    private static bool HasInvalidFolderNameChars(string path)
+    {
+        var root = Path.GetPathRoot(path.AsSpan());
+        return path.AsSpan(root.Length).IndexOfAny(InvalidFolderNameChars) >= 0;
+    }
 }
 
 public interface ISettingsStore

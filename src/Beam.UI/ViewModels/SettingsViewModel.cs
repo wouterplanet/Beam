@@ -95,6 +95,7 @@ internal sealed partial class SettingsViewModel : ObservableObject, IDisposable
     public async Task RefreshExternalStateAsync()
     {
         General.RefreshShortcutState();
+        Hotkeys.RetryUnavailable();
         await Privacy.RefreshPendingAsync();
     }
 
@@ -112,7 +113,11 @@ internal sealed partial class SettingsViewModel : ObservableObject, IDisposable
         _ = FlushAsync();
     }
 
-    partial void OnSelectedSectionChanged(SettingsNavItem? value) => Hotkeys.CancelRecording();
+    partial void OnSelectedSectionChanged(SettingsNavItem? value)
+    {
+        Hotkeys.CancelRecording();
+        value?.Page.OnShown();
+    }
 
     [RelayCommand]
     private async Task ResetToDefaultsAsync()

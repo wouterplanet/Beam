@@ -1,14 +1,16 @@
+using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.Input;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Beam.UI.Resources;
 using Beam.UI.Views;
 
 namespace Beam.UI.Tests.SettingsHistory;
 
-/// <summary>HIS-03 history window: initial load and keyboard shortcuts on the list.</summary>
+/// <summary>HIS-03 history window: initial load, keyboard shortcuts on the list and accessible names.</summary>
 public sealed class HistoryWindowTests
 {
     [AvaloniaFact]
@@ -71,6 +73,35 @@ public sealed class HistoryWindowTests
             window.KeyPress(Key.Enter, RawInputModifiers.None, PhysicalKey.Enter, null);
             await SettingsTestWait.UntilAsync(() => host.Launcher.ReEdited.Count == 2);
             Assert.Equal("b", host.Launcher.ReEdited[1].Id);
+        }
+        finally
+        {
+            window.Close();
+        }
+    }
+
+    [AvaloniaFact]
+    public async Task Entries_and_thumbnails_have_accessible_names()
+    {
+        await using var host = new HistoryTestHost();
+        host.ImageFactory = _ => HistoryTestImages.CreateBitmap();
+        host.Seed("a", minutesAgo: 1, width: 800, height: 450);
+        var vm = host.CreateViewModel();
+        var window = new HistoryWindow(vm);
+        window.Show();
+        try
+        {
+            await SettingsTestWait.UntilAsync(() => vm.HasLoaded && vm.SelectedItem is not null);
+            Dispatcher.UIThread.RunJobs();
+            window.UpdateLayout();
+
+            var entry = window.GetVisualDescendants().OfType<ListBoxItem>().Single();
+            var name = ControlAutomationPeer.CreatePeerForElement(entry).GetName();
+            Assert.Equal(vm.Items[0].AccessibleName, name);
+            Assert.Contains(vm.Items[0].TimeText, name, StringComparison.Ordinal);
+            Assert.Contains("800", name, StringComparison.Ordinal);
+            var thumbnail = entry.GetVisualDescendants().OfType<Image>().Single();
+            Assert.Equal(HistoryStrings.ThumbnailName, ControlAutomationPeer.CreatePeerForElement(thumbnail).GetName());
         }
         finally
         {

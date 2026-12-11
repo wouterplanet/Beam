@@ -4,6 +4,7 @@ using Avalonia.Input;
 using Beam.Core.Platform;
 using Beam.Core.Settings;
 using Beam.UI.Resources;
+using Beam.UI.Services;
 using Beam.UI.ViewModels;
 
 namespace Beam.UI.Tests.SettingsHistory;
@@ -50,6 +51,79 @@ public sealed class SettingsHotkeysTests
         host.HotkeyManager.Resume();
 
         Assert.Equal(SettingsHotkeyState.Unavailable, window.State);
+    }
+
+    [AvaloniaFact]
+    public async Task Unavailable_shortcuts_are_registered_again_once_the_other_app_released_them()
+    {
+        await using var host = new SettingsTestHost();
+        host.Hotkeys.Statuses["Ctrl+PrintScreen"] = HotkeyRegistrationStatus.Conflict;
+        host.HotkeyManager.Start();
+        using var vm = host.CreateViewModel();
+        var monitor = Row(vm, HotkeyAction.CaptureMonitor);
+        Assert.True(monitor.CanRetry);
+        Assert.True(monitor.RetryCommand.CanExecute(null));
+        Assert.False(Row(vm, HotkeyAction.CaptureRegion).CanRetry);
+
+        var calls = host.Hotkeys.RegisterCalls;
+        monitor.RetryCommand.Execute(null);
+        Assert.Equal(calls + 1, host.Hotkeys.RegisterCalls);
+        Assert.Equal(SettingsHotkeyState.Unavailable, monitor.State);
+
+        host.Hotkeys.Statuses.Remove("Ctrl+PrintScreen");
+        monitor.RetryCommand.Execute(null);
+
+        Assert.Equal(SettingsHotkeyState.Active, monitor.State);
+        Assert.False(monitor.CanRetry);
+        Assert.False(monitor.RetryCommand.CanExecute(null));
+        Assert.True(host.Hotkeys.Registered.ContainsKey(HotkeyAction.CaptureMonitor));
+    }
+
+    [AvaloniaFact]
+    public async Task Showing_the_shortcuts_or_reactivating_settings_retries_unavailable_shortcuts()
+    {
+        await using var host = new SettingsTestHost();
+        host.Hotkeys.Statuses["Ctrl+PrintScreen"] = HotkeyRegistrationStatus.Conflict;
+        host.HotkeyManager.Start();
+        using var vm = host.CreateViewModel();
+        var monitor = Row(vm, HotkeyAction.CaptureMonitor);
+
+        host.Hotkeys.Statuses.Remove("Ctrl+PrintScreen");
+        vm.Select(SettingsSection.Hotkeys);
+        Assert.Equal(SettingsHotkeyState.Active, monitor.State);
+
+        var calls = host.Hotkeys.RegisterCalls;
+        vm.Select(SettingsSection.General);
+        vm.Select(SettingsSection.Hotkeys);
+        await vm.RefreshExternalStateAsync();
+        Assert.Equal(calls, host.Hotkeys.RegisterCalls);
+
+        host.Hotkeys.Statuses["Alt+PrintScreen"] = HotkeyRegistrationStatus.Conflict;
+        host.HotkeyManager.Resume();
+        var window = Row(vm, HotkeyAction.CaptureWindow);
+        Assert.Equal(SettingsHotkeyState.Unavailable, window.State);
+        host.Hotkeys.Statuses.Remove("Alt+PrintScreen");
+
+        await vm.RefreshExternalStateAsync();
+
+        Assert.Equal(SettingsHotkeyState.Active, window.State);
+    }
+
+    [AvaloniaFact]
+    public async Task Unavailable_shortcuts_are_not_retried_while_recording()
+    {
+        await using var host = new SettingsTestHost();
+        host.Hotkeys.Statuses["Ctrl+PrintScreen"] = HotkeyRegistrationStatus.Conflict;
+        host.HotkeyManager.Start();
+        using var vm = host.CreateViewModel();
+        Row(vm, HotkeyAction.CaptureFreeform).RecordCommand.Execute(null);
+        host.Hotkeys.Statuses.Remove("Ctrl+PrintScreen");
+        var calls = host.Hotkeys.RegisterCalls;
+
+        vm.Hotkeys.RetryUnavailable();
+
+        Assert.Equal(calls, host.Hotkeys.RegisterCalls);
+        Assert.Empty(host.Hotkeys.Registered);
     }
 
     [AvaloniaFact]

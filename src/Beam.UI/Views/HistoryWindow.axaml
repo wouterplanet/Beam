@@ -52,8 +52,9 @@
     <Style Selector="Border.badge.expired TextBlock">
       <Setter Property="Foreground" Value="{DynamicResource BeamErrorForeground}" />
     </Style>
-    <Style Selector="ListBox#Entries ListBoxItem">
+    <Style Selector="ListBox#Entries ListBoxItem" x:DataType="vm:HistoryItemViewModel">
       <Setter Property="Padding" Value="8,6" />
+      <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
     </Style>
   </Window.Styles>
 
@@ -144,7 +145,8 @@
                       Background="{DynamicResource BeamCardBackground}">
                 <Image Source="{Binding Thumbnail}"
                        Stretch="Uniform"
-                       RenderOptions.BitmapInterpolationMode="MediumQuality" />
+                       RenderOptions.BitmapInterpolationMode="MediumQuality"
+                       AutomationProperties.Name="{x:Static res:HistoryStrings.ThumbnailName}" />
               </Border>
 
               <!-- Details -->

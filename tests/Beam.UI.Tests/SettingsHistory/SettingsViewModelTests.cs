@@ -1,3 +1,4 @@
+using System.Globalization;
 using Avalonia.Headless.XUnit;
 using Avalonia.Layout;
 using Beam.Core.Capture;
@@ -12,6 +13,12 @@ namespace Beam.UI.Tests.SettingsHistory;
 /// <summary>UX-03 settings window: auto-apply, inline validation that keeps the last valid value, reset and privacy.</summary>
 public sealed class SettingsViewModelTests
 {
+    private static string HistoryLimitError => string.Format(
+        CultureInfo.CurrentCulture,
+        SettingsStrings.ErrorHistoryLimitRange,
+        BeamSettings.MinHistoryMaxCount,
+        BeamSettings.MaxHistoryMaxCount);
+
     [AvaloniaFact]
     public async Task Opening_shows_the_stored_settings()
     {
@@ -97,16 +104,81 @@ public sealed class SettingsViewModelTests
     }
 
     [AvaloniaFact]
-    public async Task History_limit_is_clamped_to_the_supported_range()
+    public async Task Save_folder_with_characters_Windows_rejects_is_not_applied()
     {
         await using var host = new SettingsTestHost();
         using var vm = host.CreateViewModel();
 
+        vm.Saving.SaveFolder = @"C:\bad<>|name";
+
+        Assert.Equal(SettingsStrings.ErrorSaveFolderInvalidCharacters, vm.Saving.SaveFolderError);
+        Assert.True(vm.Saving.HasSaveFolderError);
+        Assert.Equal(string.Empty, host.Settings.Current.SaveFolder);
+    }
+
+    [AvaloniaTheory]
+    [InlineData(null)]
+    [InlineData(3.0)]
+    [InlineData(10001.0)]
+    [InlineData(25.5)]
+    public async Task Invalid_history_limits_show_an_error_and_keep_the_last_valid_limit(double? input)
+    {
+        await using var host = new SettingsTestHost();
+        using var vm = host.CreateViewModel();
         vm.Saving.HistoryMaxCount = 250;
         Assert.Equal(250, host.Settings.Current.HistoryMaxCount);
+        Assert.Null(vm.Saving.HistoryMaxCountError);
 
-        vm.Saving.HistoryMaxCount = 3;
-        Assert.Equal(BeamSettings.MinHistoryMaxCount, host.Settings.Current.HistoryMaxCount);
+        vm.Saving.HistoryMaxCount = (decimal?)input;
+
+        Assert.Equal(HistoryLimitError, vm.Saving.HistoryMaxCountError);
+        Assert.True(vm.Saving.HasHistoryMaxCountError);
+        Assert.Equal(250, host.Settings.Current.HistoryMaxCount);
+
+        vm.Saving.CommitHistoryMaxCount();
+
+        Assert.Equal(250m, vm.Saving.HistoryMaxCount);
+        Assert.Null(vm.Saving.HistoryMaxCountError);
+        Assert.Equal(250, host.Settings.Current.HistoryMaxCount);
+
+        vm.Saving.HistoryMaxCount = 10000;
+
+        Assert.Null(vm.Saving.HistoryMaxCountError);
+        Assert.Equal(10000, host.Settings.Current.HistoryMaxCount);
+    }
+
+    [AvaloniaTheory]
+    [InlineData("abc", true)]
+    [InlineData("", true)]
+    [InlineData("9", true)]
+    [InlineData("12.5", true)]
+    [InlineData("10", false)]
+    [InlineData("10000", false)]
+    public async Task Typed_history_limit_text_is_validated(string text, bool invalid)
+    {
+        await using var host = new SettingsTestHost();
+        using var vm = host.CreateViewModel();
+
+        vm.Saving.ValidateHistoryMaxCountInput(text.Replace(".", CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator, StringComparison.Ordinal));
+
+        Assert.Equal(invalid ? HistoryLimitError : null, vm.Saving.HistoryMaxCountError);
+    }
+
+    [AvaloniaFact]
+    public async Task Returning_to_the_saving_section_shows_the_limit_in_effect()
+    {
+        await using var host = new SettingsTestHost(new BeamSettings { HistoryMaxCount = 42 });
+        using var vm = host.CreateViewModel();
+        vm.Select(SettingsSection.Saving);
+
+        vm.Saving.HistoryMaxCount = null;
+        Assert.True(vm.Saving.HasHistoryMaxCountError);
+        vm.Select(SettingsSection.General);
+        vm.Select(SettingsSection.Saving);
+
+        Assert.Equal(42m, vm.Saving.HistoryMaxCount);
+        Assert.Null(vm.Saving.HistoryMaxCountError);
+        Assert.Equal(42, host.Settings.Current.HistoryMaxCount);
     }
 
     [AvaloniaFact]

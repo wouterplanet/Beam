@@ -429,6 +429,7 @@ internal sealed partial class SettingsCloudViewModel : SettingsSectionViewModel,
         StatusText = cloud.Provider switch
         {
             CloudProviderKind.None => SettingsStrings.CloudStatusOff,
+            _ when policy?.Kind == CloudLinkKind.GatewayEnforced => SettingsStrings.CloudStatusGateway,
             _ when policy is not null => UploadConfirmViewModel.DescribePolicy(policy),
             _ => string.Format(CultureInfo.CurrentCulture, SettingsStrings.CloudStatusIncomplete, string.Join(", ", MissingItems(cloud))),
         };

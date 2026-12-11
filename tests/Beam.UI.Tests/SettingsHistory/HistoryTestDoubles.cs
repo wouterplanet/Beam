@@ -6,6 +6,7 @@ using Beam.Core.History;
 using Beam.Core.Imaging;
 using Beam.Core.Settings;
 using Beam.UI.ViewModels;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Beam.UI.Tests.SettingsHistory;
@@ -200,9 +201,9 @@ internal sealed class HistoryTestHost : IAsyncDisposable
     /// <summary>Creates the bitmap returned by the fake image loader; null means "no image".</summary>
     public Func<HistoryImageRequest, Bitmap?> ImageFactory { get; set; } = _ => null;
 
-    public HistoryViewModel CreateViewModel()
+    public HistoryViewModel CreateViewModel(ILogger<HistoryViewModel>? logger = null)
     {
-        var vm = new HistoryViewModel(Store, Cloud, Clipboard, Launcher, Dialogs, Files, Notifications, Windows, Clock, NullLogger<HistoryViewModel>.Instance)
+        var vm = new HistoryViewModel(Store, Cloud, Clipboard, Launcher, Dialogs, Files, Notifications, Windows, Clock, logger ?? NullLogger<HistoryViewModel>.Instance)
         {
             ImageLoader = (request, _) =>
             {

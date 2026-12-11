@@ -100,12 +100,14 @@ public sealed class UploadConfirmViewModelTests
         var presigned = UploadConfirmViewModel.DescribePolicy(new CloudLinkPolicy(CloudLinkKind.Presigned, TimeSpan.FromDays(7), ServerRateLimited: false));
         var gateway = UploadConfirmViewModel.DescribePolicy(new CloudLinkPolicy(CloudLinkKind.GatewayEnforced, TimeSpan.FromDays(30), ServerRateLimited: true));
         var noExpiry = UploadConfirmViewModel.DescribePolicy(new CloudLinkPolicy(CloudLinkKind.PublicLifecycle, null, ServerRateLimited: true));
+        var gatewayManaged = UploadConfirmViewModel.DescribePolicy(new CloudLinkPolicy(CloudLinkKind.GatewayEnforced, null, ServerRateLimited: true));
 
         Assert.Contains("7", presigned, StringComparison.Ordinal);
         Assert.EndsWith(Strings.UploadPolicyClientThrottle, presigned, StringComparison.Ordinal);
         Assert.Contains("30", gateway, StringComparison.Ordinal);
         Assert.DoesNotContain(Strings.UploadPolicyClientThrottle, gateway, StringComparison.Ordinal);
         Assert.Equal(Strings.UploadPolicyNoExpiry, noExpiry);
+        Assert.Equal(Strings.UploadPolicyGatewayManaged, gatewayManaged);
     }
 
     [Theory]

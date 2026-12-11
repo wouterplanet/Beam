@@ -69,7 +69,8 @@ public sealed partial class UploadConfirmViewModel : ObservableObject, IDisposab
         var text = policy.Kind switch
         {
             CloudLinkKind.Presigned => string.Format(CultureInfo.CurrentCulture, Strings.UploadPolicyPresigned, days),
-            CloudLinkKind.GatewayEnforced => string.Format(CultureInfo.CurrentCulture, Strings.UploadPolicyGateway, days),
+            CloudLinkKind.GatewayEnforced when days > 0 => string.Format(CultureInfo.CurrentCulture, Strings.UploadPolicyGateway, days),
+            CloudLinkKind.GatewayEnforced => Strings.UploadPolicyGatewayManaged,
             CloudLinkKind.PublicLifecycle when days > 0 => string.Format(CultureInfo.CurrentCulture, Strings.UploadPolicyLifecycle, days),
             _ => Strings.UploadPolicyNoExpiry,
         };

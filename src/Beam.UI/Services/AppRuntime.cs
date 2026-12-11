@@ -182,6 +182,7 @@ internal sealed class AppRuntime : IDisposable
 
         try
         {
+            _logger?.LogInformation("Beam exiting");
             provider.GetService<TrayService>()?.Dispose();
             provider.Dispose();
         }

@@ -46,8 +46,10 @@
   <data name="SizeKilobytes" xml:space="preserve"><value>{0:0} KB</value></data>
   <data name="SizeMegabytes" xml:space="preserve"><value>{0:0.0} MB</value></data>
   <data name="StatusDeleted" xml:space="preserve"><value>Screenshot deleted from history.</value></data>
+  <data name="StatusFileMissing" xml:space="preserve"><value>This screenshot's file no longer exists. Refresh removes it from the list.</value></data>
   <data name="StatusImageCopied" xml:space="preserve"><value>Image copied to the clipboard.</value></data>
   <data name="StatusRemoteDeleted" xml:space="preserve"><value>Uploaded copy deleted. The link no longer works.</value></data>
+  <data name="ThumbnailName" xml:space="preserve"><value>Screenshot preview</value></data>
   <data name="Upload" xml:space="preserve"><value>Upload</value></data>
   <data name="UploadToolTip" xml:space="preserve"><value>Upload and copy a share link (asks first)</value></data>
   <data name="WindowTitle" xml:space="preserve"><value>Beam History</value></data>
