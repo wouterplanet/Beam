@@ -1,6 +1,6 @@
 # Release Drafter v7 configuration (https://github.com/release-drafter/release-drafter).
-# The drafter keeps a single draft release up to date on every push to main; the
-# release workflow attaches binaries to that draft. A maintainer publishes it manually.
+# PR events maintain a draft; the release workflow refreshes it with merged changes,
+# attaches verified x64/ARM64 binaries and publishes it after a push to main.
 name-template: 'Beam v$RESOLVED_VERSION'
 tag-template: 'v$RESOLVED_VERSION'
 
@@ -77,7 +77,7 @@ template: |
 
   **Contributors:** $CONTRIBUTORS
 
-# Autolabeler rules used by the pull_request job in .github/workflows/release-drafter.yml.
+# Autolabeler rules used by the pull_request_target workflow (no PR code is executed).
 autolabeler:
   - labels: ['security']
     branch:

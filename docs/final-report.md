@@ -1,6 +1,8 @@
 # Beam: final implementation report
 _Date: 2026-12-11 · Branch: `feature/beam-v3-implementation` · Version: 0.1.0 (unreleased)_
 
+**Release automation follow-up (2026-12-11):** The owner subsequently authorized draft releases on PR events and automatic publication of x64/ARM64 installer EXEs and portable ZIPs on merge through the separate Release workflow. CI now only builds/tests/scans; dedicated release-workflow tests were removed at the owner's request. This supersedes the draft-only workflow described in the original report below. See [ADR 0012](adr/0012-merge-release-automation.md) and [distribution](distribution.md). No live release was triggered; product acceptance blockers are unchanged.
+
 ## Verdict
 All six roadmap milestones (M1–M6) are implemented, and every automated gate that can run here passes. **Beam is not release-ready.** Mandatory interactive Windows acceptance is **blocked**, and so are native ARM64 execution, multi-monitor/HDR validation, live Cloudflare R2, code signing and the licence decision. The agent environment has no input desktop, no ARM64 hardware and no credentials. Nothing was published, deployed or merged.
 

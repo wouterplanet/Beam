@@ -1,30 +1,20 @@
 name: Release
 
-# Builds, tests and packages Beam for a version tag (vX.Y.Z) and attaches the binaries to a
-# DRAFT GitHub release. Nothing is ever published automatically: a maintainer reviews the
-# draft and publishes it manually (see docs/distribution.md).
+# Merging into main builds both architectures and publishes the versioned release.
+# CI only builds/tests; executable packages belong to this workflow.
 
 on:
   push:
-    tags: ['v*']
+    branches: [main]
   workflow_dispatch:
-    inputs:
-      version:
-        description: 'Version (x.y.z or x.y.z-pre). Empty = derive from the selected tag ref.'
-        required: false
-        type: string
-      attach-to-draft:
-        description: 'Attach artifacts to the draft release for v<version>. Run from the tag ref.'
-        required: false
-        type: boolean
-        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: beam-release
   cancel-in-progress: false
+  queue: max
 
 env:
   DOTNET_NOLOGO: true
@@ -34,55 +24,24 @@ env:
 
 jobs:
   version:
-    name: Resolve version
+    name: Draft release
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
-      version: ${{ steps.resolve.outputs.version }}
-      tag: ${{ steps.resolve.outputs.tag }}
-      attach: ${{ steps.resolve.outputs.attach }}
+      version: ${{ steps.draft.outputs.resolved_version }}
+      tag: ${{ steps.draft.outputs.tag_name }}
+    permissions:
+      contents: write
+      pull-requests: read
     steps:
-      - name: Resolve and validate version
-        id: resolve
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          INPUT_VERSION: ${{ inputs.version }}
-          INPUT_ATTACH: ${{ inputs.attach-to-draft }}
-          REF_TYPE: ${{ github.ref_type }}
-          REF_NAME: ${{ github.ref_name }}
-        run: |
-          set -euo pipefail
-          version="${INPUT_VERSION:-}"
-          if [ -z "$version" ]; then
-            if [ "$REF_TYPE" != "tag" ]; then
-              echo "::error::No version input and the workflow ref is not a tag. Pass a version or run from a vX.Y.Z tag."
-              exit 1
-            fi
-            version="${REF_NAME#v}"
-          fi
-          version="${version#v}"
-          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z][0-9A-Za-z.-]*)?$ ]]; then
-            echo "::error::'$version' is not a supported SemVer version (x.y.z or x.y.z-prerelease)."
-            exit 1
-          fi
-          if [ "$REF_TYPE" = "tag" ] && [ "$REF_NAME" != "v$version" ]; then
-            echo "::error::Tag '$REF_NAME' does not match version '$version'."
-            exit 1
-          fi
-          attach=false
-          if [ "$EVENT_NAME" = "push" ] || [ "$INPUT_ATTACH" = "true" ]; then
-            if [ "$REF_TYPE" != "tag" ]; then
-              echo "::error::Attaching to a draft release requires running from the tag v$version."
-              exit 1
-            fi
-            attach=true
-          fi
-          {
-            echo "version=$version"
-            echo "tag=v$version"
-            echo "attach=$attach"
-          } >> "$GITHUB_OUTPUT"
-          echo "Version $version (attach to draft: $attach)"
+      - name: Draft next release
+        id: draft
+        uses: release-drafter/release-drafter@d1a19e60e81a7e650d00a7de9277f87e439117ea # v7.11.0
+        with:
+          config-name: release-drafter.yml
+          commitish: ${{ github.sha }}
+          publish: false
 
   package:
     name: Build, test and package (${{ matrix.rid }})
@@ -183,13 +142,21 @@ jobs:
             Remove-Item -LiteralPath $env:BEAM_SIGNING_CERT_PATH -Force
           }
 
+      # A single upload root prevents publish/ and installer/ directories in the artifact.
+      - name: Stage release files
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Path artifacts/release-files -Force | Out-Null
+          $arch = $env:RID -replace '^win-', ''
+          Copy-Item -LiteralPath "artifacts/publish/Beam-$env:VERSION-$env:RID-portable.zip" -Destination artifacts/release-files
+          Copy-Item -LiteralPath "artifacts/installer/Beam-$env:VERSION-$arch-setup.exe" -Destination artifacts/release-files
+
       - name: Upload release files
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: beam-release-${{ matrix.rid }}
-          path: |
-            artifacts/publish/*.zip
-            artifacts/installer/*.exe
+          path: artifacts/release-files/*
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
@@ -210,7 +177,7 @@ jobs:
       - name: Download release files
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          pattern: beam-release-*
+          pattern: beam-release-win-*
           merge-multiple: true
           path: dist
 
@@ -259,18 +226,17 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-  draft-release:
-    name: Attach to draft release
+  publish-release:
+    name: Publish release
     needs: [version, checksums]
-    if: needs.version.outputs.attach == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: write
+      pull-requests: read
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      VERSION: ${{ needs.version.outputs.version }}
       TAG: ${{ needs.version.outputs.tag }}
     steps:
       # Matches beam-release-win-x64, beam-release-win-arm64 and beam-release-checksums.
@@ -281,26 +247,22 @@ jobs:
           merge-multiple: true
           path: dist
 
-      - name: Create or update draft release
+      - name: Verify and upload release files
         run: |
           set -euo pipefail
           (cd dist && sha256sum --check --strict SHA256SUMS.txt)
-          files=(dist/*.zip dist/*.exe dist/SHA256SUMS.txt)
-          releases=$(gh api "repos/$GH_REPO/releases" --paginate --jq ".[] | select(.tag_name == \"$TAG\") | \"\(.id) \(.draft)\"")
-          if grep -q " false$" <<< "$releases"; then
-            echo "::error::Release $TAG is already published. Refusing to modify it; bump the version instead."
+          if [ "$(gh release view "$TAG" --json isDraft --jq .isDraft)" != true ]; then
+            echo "::error::Refusing to upload to a published release."
             exit 1
           fi
-          if [ -n "$releases" ]; then
-            if [ "$(grep -c '' <<< "$releases")" -gt 1 ]; then
-              echo "::warning::Multiple draft releases use tag $TAG; updating the first one gh resolves."
-            fi
-            echo "Updating existing draft release $TAG."
-            gh release upload "$TAG" "${files[@]}" --clobber
-          else
-            echo "Creating draft release $TAG."
-            prerelease=()
-            if [[ "$VERSION" == *-* ]]; then prerelease=(--prerelease); fi
-            gh release create "$TAG" "${files[@]}" --draft --verify-tag --title "Beam v$VERSION" --generate-notes "${prerelease[@]}"
-          fi
-          echo "::notice title=Draft release ready::Review and publish $TAG manually in GitHub Releases."
+          gh release upload "$TAG" dist/*.zip dist/*.exe dist/SHA256SUMS.txt --clobber
+
+      - name: Publish draft release
+        uses: release-drafter/release-drafter@d1a19e60e81a7e650d00a7de9277f87e439117ea # v7.11.0
+        with:
+          config-name: release-drafter.yml
+          commitish: ${{ github.sha }}
+          version: ${{ needs.version.outputs.version }}
+          tag: ${{ needs.version.outputs.tag }}
+          publish: true
+          latest: true

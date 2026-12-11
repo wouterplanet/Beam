@@ -43,6 +43,7 @@ To keep your real settings and history untouched, set `BEAM_PROFILE_ROOT` to a s
 2. Make sure `dotnet build Beam.slnx -c Release` and `dotnet test Beam.slnx -c Release` pass. CI runs both on x64 and ARM64 Windows runners, plus CodeQL and a vulnerable-package scan.
 3. Use a conventional branch name or PR title (`feat/…`, `fix/…`, `perf/…`, `docs/…`, `chore/…`, or `feat: …`). Release Drafter applies the matching labels (`feature`, `bug`, `security`, `performance`, `documentation`, `maintenance`) automatically and uses them for release notes. `major`, `minor` and `patch` control the version bump.
 4. Describe how you tested the change. If you ran anything on a real desktop, say so, and include before and after numbers for performance-sensitive changes.
+5. Merging to `main` triggers the separate Release workflow: it resolves the version from Release Drafter, builds/tests/packages x64 and ARM64, and publishes the verified assets. CI does not package or upload EXEs.
 
 ## Reporting security issues
 

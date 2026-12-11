@@ -1,5 +1,5 @@
 # Quality gates
-Required before merge: all applicable tests pass, x64 and ARM64 builds succeed, dependency vulnerability scan passes agreed policy, static analysis runs. Release Drafter generates draft notes; publishing is separate and requires authorization.
+Required before merge: all applicable tests pass, x64 and ARM64 builds succeed, dependency vulnerability scan passes agreed policy, static analysis runs. Release Drafter generates draft notes on PRs; publishing is separate in the merge-triggered Release workflow, authorized in [ADR 0012](../adr/0012-merge-release-automation.md). CI does not package or upload EXEs.
 
 M1-01 must create actual GitHub Actions checks and document exact commands once the solution exists. Suggested commands: dotnet restore, dotnet build -c Release, dotnet test -c Release, dotnet list package --vulnerable --include-transitive (adapt to selected SDK). Configure protected branch required checks in GitHub; repository files alone cannot enforce branch protection. Pin action versions securely. No secrets for untrusted PRs.
 
